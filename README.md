@@ -54,7 +54,6 @@ OpenClone 可以把 Android 手机上已经安装的应用，直接重打包成�
 | --- | --- | --- |
 | 正式发行版 | 获取带版本号的发布包 | [Releases 最新版本](https://github.com/chenyyyy005/openclone/releases/latest) |
 | CI 自动构建 | 获取 `main` 分支最新编译的 `OpenClone-apk` | [GitHub Actions 记录](https://github.com/chenyyyy005/openclone/actions) |
-| 自行编译 | 本地构建 Debug 或签名 Release 包 | 见下文[从源码构建](#从源码构建) |
 
 **安装与首次创建分身只需三步：**
 
@@ -102,80 +101,3 @@ OpenClone 可以把 Android 手机上已经安装的应用，直接重打包成�
 - **妥善备份签名密钥**：OpenClone 首次创建分身时生成本地 PKCS#12 密钥（`openclone-keystore.p12`）并复用。若密钥丢失，已安装分身将无法覆盖升级，只能卸载重装并清空数据。换机或卸载前请前往 **设置 → 签名密钥 → 导出密钥** 保存备份。
 
 OpenClone 仅限个人合法用途（如多账号管理与应用测试），请勿用于盗版、绕过付费或违反目标应用服务条款的行为。
-
----
-
-## 从源码构建
-
-构建环境要求：**JDK 17**（AGP 8.4.2 不支持 JDK 21+）、**Android SDK Platform 34**、**Build-Tools 34.0.0**。
-
-```bash
-git clone https://github.com/chenyyyy005/openclone.git
-cd openclone
-./gradlew testDebugUnitTest lintDebug assembleDebug
-```
-
-Windows PowerShell 下执行：
-
-```powershell
-.\gradlew.bat testDebugUnitTest lintDebug assembleDebug
-```
-
-Debug 安装包输出到 `app/build/outputs/apk/debug/OpenClone-<version>-build<N>-debug.apk`。推送至 `main` 分支或提交 PR 时，GitHub Actions 会自动执行单元测试、Android Lint 并上传 APK 产物；推送 `v*.*.*-build*` 标签会自动创建 GitHub Release。
-
-<details>
-<summary><b>展开查看：签名 Release 构建、技术栈与项目目录结构</b></summary>
-
-### 构建签名 Release APK
-
-在项目根目录创建 `signing.properties`（已被 `.gitignore` 忽略），填入签名信息后运行 `./gradlew assembleRelease`：
-
-```properties
-storeFile=path/to/release.jks
-storePassword=…
-keyAlias=…
-keyPassword=…
-```
-
-GitHub Actions 通过仓库 Secrets（`OPENCLONE_KEYSTORE_BASE64`、`OPENCLONE_KEYSTORE_PASSWORD`、`OPENCLONE_KEY_ALIAS`、`OPENCLONE_KEY_PASSWORD`）注入发布密钥；未配置时自动回退为 Debug APK。
-
-### 核心技术栈
-
-| 模块 | 技术选型 |
-| --- | --- |
-| 开发语言与构建 | Kotlin 1.9.24、AGP 8.4.2、Gradle 8.7、Kotlin Coroutines 1.8.1 |
-| 界面组件 | Android Views、Material Components 1.12.0、RecyclerView、View Binding |
-| APK 处理与签名 | [REAndroid ARSCLib](https://github.com/REAndroid/ARSCLib) 1.4.0、[AOSP apksig](https://android.googlesource.com/platform/tools/apksig/) 8.5.2、[Bouncy Castle](https://www.bouncycastle.org/) 1.78.1 |
-| 单元测试 | JUnit 4.13.2、Robolectric 4.13（`CloneConfigTest`、`ManifestNamingTest`、`CloneEngineIntegrationTest`、`LanguageSwitcherVirtualTest`） |
-
-### 项目目录结构
-
-```text
-openclone/
-├── .github/workflows/build.yml           # 自动单元测试、Lint 与 APK 构建发布
-├── assets/readme/                        # README 原生纯 SVG 视觉资产
-├── apk/README.md                         # 安装包下载与发布指引
-├── app/src/main/
-│   ├── AndroidManifest.xml
-│   ├── java/dev/bill/openclone/          # 界面、AppLanguage、CloneEngine、DexPatcher、ApkInstaller、KeystoreManager 等
-│   └── res/
-│       ├── values/                       # 默认简体中文资源、配色与主题
-│       ├── values-zh/                    # 显式简体中文资源，保障非中文系统手动切换生效
-│       ├── values-en/                    # 英文多语言资源（合入上游 PR #4 翻译）
-│       └── values-in/                    # 上游印尼语多语言资源
-├── app/src/test/java/dev/bill/openclone/ # 单元、端到端签名合并与 Robolectric 界面切换测试
-├── docs/images/                          # 应用图标与中文实测界面截图
-├── LICENSE                               # GNU GPL v3.0 协议全文
-├── LICENSE-MIT                           # 上游原版 MIT 版权与许可声明
-└── README.md
-```
-
-</details>
-
----
-
-## 致谢与开源协议
-
-- 原版项目由 **Nabil Deja** 开发，上游仓库位于 [Nbill27/openclone](https://github.com/Nbill27/openclone)。
-- 感谢 [REAndroid ARSCLib](https://github.com/REAndroid/ARSCLib)、[AOSP apksig](https://android.googlesource.com/platform/tools/apksig/) 与 [Bouncy Castle](https://www.bouncycastle.org/) 等开源项目提供底层能力支持。
-- 本中文修改版基于 [GNU General Public License v3.0（GPL-3.0）](LICENSE) 发布；上游原始代码遵循 [MIT License](LICENSE-MIT)（`Copyright (c) 2026 Nabil Deja`），原始版权与许可声明完整保留于仓库 [LICENSE-MIT](LICENSE-MIT)。

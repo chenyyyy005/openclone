@@ -144,19 +144,18 @@ dependencies {
     testImplementation("org.robolectric:robolectric:4.13")
 }
 
-if (testBuildTag != null) {
-    val debugApkDir = layout.buildDirectory.dir("outputs/apk/debug")
-    val tag = testBuildTag
-    tasks.matching { it.name == "assembleDebug" }.configureEach {
-        doLast {
-            val dir = debugApkDir.get().asFile
-            dir.listFiles { f ->
-                f.isFile && f.name.endsWith(".apk") && !f.name.endsWith("-$tag.apk")
-            }?.forEach { apk ->
-                val renamed = File(dir, apk.name.removeSuffix(".apk") + "-$tag.apk")
-                if (renamed.exists()) renamed.delete()
-                apk.renameTo(renamed)
-            }
+val debugApkDir = layout.buildDirectory.dir("outputs/apk/debug")
+val suffixTag = testBuildTag
+val finalBaseName = "OpenClone-$appVersionName"
+tasks.matching { it.name == "assembleDebug" }.configureEach {
+    doLast {
+        val dir = debugApkDir.get().asFile
+        val expectedName = if (suffixTag != null) "$finalBaseName-$suffixTag.apk" else "$finalBaseName.apk"
+        val builtDebugApk = File(dir, "$finalBaseName-debug.apk")
+        val targetApk = File(dir, expectedName)
+        if (builtDebugApk.isFile) {
+            if (targetApk.exists() && targetApk != builtDebugApk) targetApk.delete()
+            builtDebugApk.renameTo(targetApk)
         }
     }
 }

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="390" viewBox="0 0 1200 390"
+     role="img" aria-labelledby="pipe-title pipe-desc">
+  <title id="pipe-title">OpenClone 本地打包与签名流水线</title>
+  <desc id="pipe-desc">四阶段本地处理流程：读取并合并 Split APK、重写清单与资源表包标识、兼容模式 DEX 适配与可选定制、资源对齐与本地密钥 V2/V3 原子签名。</desc>
+
+  <rect x="1" y="1" width="1198" height="388" rx="24" fill="#12161E" stroke="#2D3748" stroke-width="1.5"/>
+
+  <g transform="translate(52 48)">
+    <text x="0" y="8" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="28" font-weight="700" fill="#F8FAFC">本地打包流水线</text>
+    <text x="1096" y="7" text-anchor="end" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" fill="#94A3B8">四步全程离线在手机后台完成，支持随时取消</text>
+  </g>
+
+  <g transform="translate(52 84)">
+    <rect x="0" y="0" width="256" height="218" rx="16" fill="#181E29" stroke="#2B3648" stroke-width="1.2"/>
+    <rect x="20" y="20" width="46" height="30" rx="8" fill="#F1F5F9"/>
+    <text x="43" y="41" text-anchor="middle" font-family="'Cascadia Mono', 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#0F172A">01</text>
+    <text x="20" y="86" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">读取与合并</text>
+    <line x1="20" y1="102" x2="236" y2="102" stroke="#253041" stroke-width="1"/>
+    <text x="20" y="132" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" fill="#E2E8F0">• 只读加载 Base / Split</text>
+    <text x="20" y="162" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" fill="#94A3B8">• 合并 AAB 为单安装包</text>
+    <text x="20" y="192" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" fill="#94A3B8">• 清理未装模块残留</text>
+  </g>
+  <path d="M 315 193 L 327 193 M 322 187 L 328 193 L 322 199" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(332 84)">
+    <rect x="0" y="0" width="256" height="218" rx="16" fill="#181E29" stroke="#2B3648" stroke-width="1.2"/>
+    <rect x="20" y="20" width="46" height="30" rx="8" fill="#242E3F"/>
+    <text x="43" y="41" text-anchor="middle" font-family="'Cascadia Mono', 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F5F9">02</text>
+    <text x="20" y="86" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">重写包标识</text>
+    <line x1="20" y1="102" x2="236" y2="102" stroke="#253041" stroke-width="1"/>
+    <text x="20" y="132" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" fill="#E2E8F0">• 同步改清单与资源表</text>
+    <text x="20" y="162" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" fill="#94A3B8">• 隔离 Provider 与权限</text>
+    <text x="20" y="192" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" fill="#94A3B8">• 调整进程名与任务栈</text>
+  </g>
+  <path d="M 595 193 L 607 193 M 602 187 L 608 193 L 602 199" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(612 84)">
+    <rect x="0" y="0" width="256" height="218" rx="16" fill="#181E29" stroke="#2B3648" stroke-width="1.2"/>
+    <rect x="20" y="20" width="46" height="30" rx="8" fill="#242E3F"/>
+    <text x="43" y="41" text-anchor="middle" font-family="'Cascadia Mono', 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F5F9">03</text>
+    <text x="20" y="86" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">兼容与定制</text>
+    <line x1="20" y1="102" x2="236" y2="102" stroke="#253041" stroke-width="1"/>
+    <text x="20" y="132" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" fill="#E2E8F0">• DEX 就地适配引用</text>
+    <text x="20" y="162" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" fill="#94A3B8">• 自定义名称与图标</text>
+    <text x="20" y="192" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" fill="#94A3B8">• 可选移除 AD_ID 权限</text>
+  </g>
+  <path d="M 875 193 L 887 193 M 882 187 L 888 193 L 882 199" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(892 84)">
+    <rect x="0" y="0" width="256" height="218" rx="16" fill="#181E29" stroke="#2B3648" stroke-width="1.2"/>
+    <rect x="20" y="20" width="46" height="30" rx="8" fill="#242E3F"/>
+    <text x="43" y="41" text-anchor="middle" font-family="'Cascadia Mono', 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F5F9">04</text>
+    <text x="20" y="86" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">对齐与签名</text>
+    <line x1="20" y1="102" x2="236" y2="102" stroke="#253041" stroke-width="1"/>
+    <text x="20" y="132" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" fill="#E2E8F0">• 清除旧签名保留元数据</text>
+    <text x="20" y="162" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" fill="#94A3B8">• arsc 未压缩 + .so 对齐</text>
+    <text x="20" y="192" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" fill="#94A3B8">• 本地密钥 V2/V3 签名</text>
+  </g>
+
+  <g transform="translate(52 322)">
+    <rect x="0" y="0" width="1096" height="44" rx="12" fill="#161C26" stroke="#283344" stroke-width="1"/>
+    <circle cx="24" cy="22" r="4.5" fill="#34D399"/>
+    <text x="40" y="28" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" fill="#CBD5E1">核心引擎：REAndroid ARSCLib 1.4.0  ·  AOSP apksig 8.5.2  ·  临时文件原子替换  ·  无 INTERNET 权限</text>
+  </g>
+</svg>

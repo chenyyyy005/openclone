@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="410" viewBox="0 0 1200 410"
+     role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">OpenClone 多语言版本 — 本地开源 Android 应用分身工具</title>
+  <desc id="hero-desc">展示 OpenClone 多语言版本的核心机制：在手机本地将已安装应用与 Split APK 合并重打包，改写包名为 .clone1 至 .clone20 并使用本地密钥签名，内置 14 种常用语言，生成无需 Root、无广告、不联网的独立分身。</desc>
+
+  <defs>
+    <clipPath id="canvas-clip">
+      <rect x="1" y="1" width="1198" height="408" rx="24"/>
+    </clipPath>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#F3F6FA"/>
+      <stop offset="100%" stop-color="#EEF2F7"/>
+    </linearGradient>
+    <linearGradient id="card-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#canvas-clip)">
+    <rect x="0" y="0" width="1200" height="410" fill="url(#bg-grad)"/>
+    <path d="M -40 315 C 220 245, 440 350, 740 270 C 940 218, 1080 120, 1240 60 L 1240 430 L -40 430 Z"
+          fill="#E8EEF6"/>
+    <path d="M -40 365 C 280 315, 560 395, 860 315 C 1020 272, 1125 220, 1240 165 L 1240 430 L -40 430 Z"
+          fill="#DFE7F2" opacity="0.68"/>
+    <path d="M 642 36 L 642 374" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 6"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="408" rx="24" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <g id="title-block" transform="translate(56 46)">
+    <rect x="0" y="0" width="396" height="36" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="20" cy="18" r="4.5" fill="#16A34A"/>
+    <text x="36" y="24" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="500" fill="#334155" letter-spacing="0.3">Android 应用分身 · 14 语多语言版本 · GPL-3.0</text>
+
+    <g transform="translate(0 64)">
+      <rect x="0" y="0" width="70" height="70" rx="18" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+      <g transform="translate(35 35)">
+        <circle cx="-9" cy="0" r="14" fill="none" stroke="#FFFFFF" stroke-width="6.5"/>
+        <path d="M 21 -8 A 14 14 0 1 0 21 8" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="butt"/>
+        <path d="M -2 -12.2 A 14 14 0 0 1 5 0" fill="none" stroke="#0F172A" stroke-width="10"/>
+        <path d="M -2 -12.2 A 14 14 0 0 1 5 0" fill="none" stroke="#FFFFFF" stroke-width="6.5"/>
+      </g>
+
+      <text x="88" y="53" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="700" fill="#0F172A" letter-spacing="-0.8">OpenClone</text>
+
+      <rect x="404" y="18" width="112" height="34" rx="10" fill="#0F172A"/>
+      <text x="460" y="42" text-anchor="middle" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">多语言版</text>
+    </g>
+
+    <text x="0" y="184" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="500" fill="#1E293B">在手机本地将已安装应用重打包为独立分身</text>
+    <text x="0" y="220" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="400" fill="#475569">无需 Root、无广告、不联网，内置 14 种常用语言与 RTL 适配</text>
+
+    <g transform="translate(0 256)">
+      <rect x="0" y="0" width="158" height="40" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="79" y="26" text-anchor="middle" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="500" fill="#1E293B">Android 8.0+</text>
+
+      <rect x="170" y="0" width="168" height="40" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="254" y="26" text-anchor="middle" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="500" fill="#1E293B">1–20 批量分身</text>
+
+      <rect x="350" y="0" width="142" height="40" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="421" y="26" text-anchor="middle" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="500" fill="#1E293B">零网络权限</text>
+    </g>
+  </g>
+
+  <g id="project-proof" transform="translate(674 36)">
+    <text x="4" y="14" font-family="'Cascadia Mono', 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#64748B" letter-spacing="1">LOCAL PACKAGE IDENTITY REWRITE</text>
+
+    <g transform="translate(0 28)">
+      <rect x="0" y="0" width="470" height="88" rx="16" fill="#FFFFFF" stroke="#D5DEE9" stroke-width="1.2"/>
+      <rect x="18" y="18" width="52" height="52" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+      <rect x="31" y="31" width="10" height="10" rx="2.5" fill="#475569"/>
+      <rect x="45" y="31" width="10" height="10" rx="2.5" fill="#475569"/>
+      <rect x="31" y="45" width="10" height="10" rx="2.5" fill="#475569"/>
+      <rect x="45" y="45" width="10" height="10" rx="2.5" fill="#94A3B8"/>
+
+      <text x="86" y="40" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="600" fill="#0F172A">原版应用</text>
+      <rect x="180" y="18" width="112" height="28" rx="14" fill="#F1F5F9"/>
+      <text x="236" y="38" text-anchor="middle" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" fill="#475569">原数据不变</text>
+
+      <text x="86" y="69" font-family="'Cascadia Mono', 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#475569">com.example.app  ·  Split ×3</text>
+    </g>
+
+    <g transform="translate(0 116)">
+      <line x1="44" y1="0" x2="44" y2="48" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4 4"/>
+      <path d="M 38 41 L 44 49 L 50 41" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="68" y="8" width="402" height="36" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="269" y="32" text-anchor="middle" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="500" fill="#1E293B">合并单包 · 改包名 · DEX 适配 · 重签名</text>
+    </g>
+
+    <g transform="translate(14 278)">
+      <rect x="0" y="0" width="442" height="58" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="22" y="38" font-family="'Cascadia Mono', 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#475569">com.example.app.clone2  …  .clone20</text>
+    </g>
+
+    <g transform="translate(0 168)">
+      <rect x="0" y="0" width="470" height="114" rx="16" fill="url(#card-accent)" stroke="#64748B" stroke-opacity="0.55" stroke-width="1.4"/>
+      <rect x="18" y="22" width="52" height="52" rx="14" fill="#0F172A"/>
+      <g transform="translate(44 48)">
+        <circle cx="-6" cy="0" r="9.5" fill="none" stroke="#FFFFFF" stroke-width="4.2"/>
+        <path d="M 14 -5 A 9.5 9.5 0 1 0 14 5" fill="none" stroke="#FFFFFF" stroke-width="4.2"/>
+      </g>
+
+      <text x="86" y="42" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="21" font-weight="700" fill="#0F172A">独立分身副本</text>
+      <rect x="226" y="19" width="108" height="28" rx="14" fill="#0F172A"/>
+      <text x="280" y="39" text-anchor="middle" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">独立共存</text>
+
+      <text x="86" y="72" font-family="'Cascadia Mono', 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#0F172A">com.example.app.clone1</text>
+
+      <circle cx="92" cy="96" r="4" fill="#16A34A"/>
+      <text x="104" y="102" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="17" fill="#475569">Android ID 隔离 · 可移除广告 ID</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="356" viewBox="0 0 1200 356"
+     role="img" aria-labelledby="bound-title bound-desc">
+  <title id="bound-title">OpenClone 能力范围与明确边界</title>
+  <desc id="bound-desc">左右对照说明 OpenClone 提供的本地分身能力，以及明确不实现的越界功能，如不绕过签名校验与 Play Integrity、不支持原签名 Google 登录、不伪造设备信息。</desc>
+
+  <rect x="1" y="1" width="1198" height="354" rx="24" fill="#12161E" stroke="#2D3748" stroke-width="1.5"/>
+
+  <g transform="translate(48 38)">
+    <rect x="0" y="0" width="540" height="280" rx="18" fill="#13201B" stroke="#244737" stroke-width="1.3"/>
+    <circle cx="30" cy="40" r="6" fill="#34D399"/>
+    <text x="48" y="48" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700" fill="#ECFDF5">OpenClone 提供的能力</text>
+    <line x1="24" y1="70" x2="516" y2="70" stroke="#1F3A2D" stroke-width="1.2"/>
+
+    <text x="26" y="110" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" fill="#D1FAE5">✓  独立包名与数据隔离，支持 1–20 批量分身</text>
+    <text x="26" y="156" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" fill="#D1FAE5">✓  合并 App Bundle Split APK 为单一安装包</text>
+    <text x="26" y="202" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" fill="#D1FAE5">✓  兼容模式适配 DEX 权限、Authority 与账号</text>
+    <text x="26" y="248" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" fill="#D1FAE5">✓  持久化 .p12 签名密钥，支持加密备份恢复</text>
+  </g>
+
+  <g transform="translate(612 38)">
+    <rect x="0" y="0" width="540" height="280" rx="18" fill="#1F1A13" stroke="#4A3921" stroke-width="1.3"/>
+    <circle cx="30" cy="40" r="6" fill="#FBBF24"/>
+    <text x="48" y="48" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700" fill="#FEF3C7">明确不做的能力边界</text>
+    <line x1="24" y1="70" x2="516" y2="70" stroke="#3B2D1A" stroke-width="1.2"/>
+
+    <text x="26" y="110" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" fill="#E2E8F0">—  不绕过签名校验、SafetyNet 或 Play Integrity</text>
+    <text x="26" y="156" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" fill="#E2E8F0">—  不支持依赖原开发者签名的 Google 登录</text>
+    <text x="26" y="202" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" fill="#E2E8F0">—  不伪造设备品牌型号、网络状态或 IP 地址</text>
+    <text x="26" y="248" font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" fill="#E2E8F0">—  不依赖 Root、Xposed 或注入式 Hook 框架</text>
+  </g>
+</svg>

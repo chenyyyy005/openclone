@@ -3,9 +3,13 @@ package dev.bill.openclone
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.transition.AutoTransition
+import android.transition.TransitionManager
+import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dev.bill.openclone.databinding.ActivitySettingsBinding
@@ -14,7 +18,6 @@ import java.io.File
 import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -43,8 +46,10 @@ class SettingsActivity : AppCompatActivity() {
     /** Password chosen before the SAF export picker returns. */
     private var pendingExportPassword: CharArray? = null
 
+    private var languageExpanded = false
+
     private val dateFormat by lazy {
-        SimpleDateFormat(getString(R.string.keystore_date_pattern), Locale.getDefault())
+        SimpleDateFormat(getString(R.string.keystore_date_pattern), AppLanguage.activeLocale(this))
     }
 
     private val createDocument =
@@ -73,6 +78,9 @@ class SettingsActivity : AppCompatActivity() {
 
         val prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
         val clonesDir = File(filesDir, CLONES_DIR)
+
+        languageExpanded = savedInstanceState?.getBoolean(STATE_LANGUAGE_EXPANDED) ?: false
+        setupLanguageSelector()
 
         binding.storageValue.text = clonesDir.absolutePath
         binding.storageRow.setOnClickListener { showStorageInfo(clonesDir) }
@@ -116,6 +124,75 @@ class SettingsActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         refreshKeystoreStatus()
+        renderLanguageSelection()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_LANGUAGE_EXPANDED, languageExpanded)
+    }
+
+    private fun setupLanguageSelector() {
+        binding.languageRow.setOnClickListener {
+            TransitionManager.beginDelayedTransition(
+                binding.settingsList,
+                AutoTransition().apply { duration = 180L },
+            )
+            languageExpanded = !languageExpanded
+            renderLanguageDropdown(animateChevron = true)
+        }
+        binding.langOptionZh.setOnClickListener { chooseLanguage(AppLanguage.Option.CHINESE) }
+        binding.langOptionId.setOnClickListener { chooseLanguage(AppLanguage.Option.INDONESIAN) }
+        binding.langOptionSystem.setOnClickListener { chooseLanguage(AppLanguage.Option.SYSTEM) }
+
+        renderLanguageSelection()
+        renderLanguageDropdown(animateChevron = false)
+    }
+
+    private fun chooseLanguage(option: AppLanguage.Option) {
+        val previous = AppLanguage.current(this)
+        TransitionManager.beginDelayedTransition(
+            binding.settingsList,
+            AutoTransition().apply { duration = 160L },
+        )
+        languageExpanded = false
+        renderLanguageDropdown(animateChevron = true)
+        if (option != previous) {
+            AppLanguage.select(this, option)
+            renderLanguageSelection()
+        }
+    }
+
+    private fun renderLanguageDropdown(animateChevron: Boolean) {
+        binding.languageOptions.visibility = if (languageExpanded) View.VISIBLE else View.GONE
+        val targetRotation = if (languageExpanded) 180f else 0f
+        if (animateChevron) {
+            binding.languageChevron.animate()
+                .rotation(targetRotation)
+                .setDuration(180L)
+                .start()
+        } else {
+            binding.languageChevron.rotation = targetRotation
+        }
+    }
+
+    private fun renderLanguageSelection() {
+        val current = AppLanguage.current(this)
+        binding.languageValue.text = when (current) {
+            AppLanguage.Option.CHINESE -> getString(R.string.language_zh_cn)
+            AppLanguage.Option.INDONESIAN -> getString(R.string.language_id)
+            AppLanguage.Option.SYSTEM -> getString(R.string.language_system)
+        }
+        val activeColor = ContextCompat.getColor(this, R.color.accent_white)
+        val inactiveColor = ContextCompat.getColor(this, R.color.text_secondary)
+
+        binding.langLabelZh.setTextColor(if (current == AppLanguage.Option.CHINESE) activeColor else inactiveColor)
+        binding.langLabelId.setTextColor(if (current == AppLanguage.Option.INDONESIAN) activeColor else inactiveColor)
+        binding.langLabelSystem.setTextColor(if (current == AppLanguage.Option.SYSTEM) activeColor else inactiveColor)
+
+        binding.langCheckZh.visibility = if (current == AppLanguage.Option.CHINESE) View.VISIBLE else View.INVISIBLE
+        binding.langCheckId.visibility = if (current == AppLanguage.Option.INDONESIAN) View.VISIBLE else View.INVISIBLE
+        binding.langCheckSystem.visibility = if (current == AppLanguage.Option.SYSTEM) View.VISIBLE else View.INVISIBLE
     }
 
     /**
@@ -296,6 +373,7 @@ class SettingsActivity : AppCompatActivity() {
         private const val KEY_DARK_MODE = "dark_mode"
         private const val KEY_COMPAT = "compat_mode"
         private const val KEY_AUTO_SIGN = "auto_sign"
+        private const val STATE_LANGUAGE_EXPANDED = "language_expanded"
 
         /** Mirrors the folder created by [CloneEngine]. */
         private const val CLONES_DIR = "clones"

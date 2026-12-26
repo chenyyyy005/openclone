@@ -36,11 +36,11 @@ adb install -r OpenClone-<version>-release.apk
 
 1. 在 `app/build.gradle.kts` 中更新 `appVersionCode` 和 `appVersionName`。
 2. 推送到 `main` 分支并等待 CI 检查通过。
-3. 打标签并推送，自动触发 Release 发布：
+3. 打标签并推送（发版编号与上游保持一致），自动触发 Release 发布：
 
 ```bash
-git tag v0.4.5-zh.1
-git push origin v0.4.5-zh.1
+git tag v0.4.5
+git push origin v0.4.5
 ```
 
-`.github/workflows/build.yml` 会自动构建 APK 并上传到对应的 GitHub Release。
+`.github/workflows/build.yml` 会自动构建 APK 并上传到对应的 GitHub Release。非标签的测试构建可在本地通过 `-PtestVersion=vN` 或在 CI 中按运行号自动附加 `-vN` 测试后缀；`v*.*.*` 正式发版标签保持干净版本号（例如 `OpenClone-0.4.5-debug.apk` 或 `OpenClone-0.4.5-release.apk`）。

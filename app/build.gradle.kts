@@ -1,3 +1,4 @@
+import java.io.File
 import java.util.Properties
 
 plugins {
@@ -7,11 +8,16 @@ plugins {
 
 val appVersionCode = 9
 val appVersionName = "0.4.5"
-val testBuildTag = (
-    (project.findProperty("testVersion") as? String)
-        ?: System.getenv("OPENCLONE_TEST_VERSION")
-        ?: System.getenv("GITHUB_RUN_NUMBER")?.trim()?.takeIf { it.isNotEmpty() }?.let { "v$it" }
-)?.trim()?.takeIf { it.isNotEmpty() }
+val isReleaseTag = System.getenv("GITHUB_REF_TYPE") == "tag"
+val testBuildTag = if (isReleaseTag) {
+    null
+} else {
+    (
+        (project.findProperty("testVersion") as? String)
+            ?: System.getenv("OPENCLONE_TEST_VERSION")
+            ?: System.getenv("GITHUB_RUN_NUMBER")?.trim()?.takeIf { it.isNotEmpty() }?.let { "v$it" }
+    )?.trim()?.takeIf { it.isNotEmpty() }
+}
 
 base {
     archivesName.set("OpenClone-$appVersionName")
@@ -95,6 +101,7 @@ android {
     // Print full assertion messages in CI logs; the default only shows the
     // exception type and file:line, which hides which command or input failed.
     testOptions {
+        unitTests.isIncludeAndroidResources = true
         unitTests.all { test ->
             test.testLogging {
                 exceptionFormat =
@@ -132,6 +139,7 @@ dependencies {
     implementation("org.bouncycastle:bcpkix-jdk18on:1.78.1")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.13")
 }
 
 if (testBuildTag != null) {
@@ -143,7 +151,7 @@ if (testBuildTag != null) {
             dir.listFiles { f ->
                 f.isFile && f.name.endsWith(".apk") && !f.name.endsWith("-$tag.apk")
             }?.forEach { apk ->
-                val renamed = java.io.File(dir, apk.name.removeSuffix(".apk") + "-$tag.apk")
+                val renamed = File(dir, apk.name.removeSuffix(".apk") + "-$tag.apk")
                 if (renamed.exists()) renamed.delete()
                 apk.renameTo(renamed)
             }

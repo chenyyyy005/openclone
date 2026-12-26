@@ -50,13 +50,14 @@ class HistoryAdapter(
         holder.binding.historyIcon.contentDescription = record.newLabel
         holder.binding.historyName.text = record.newLabel
         holder.binding.historyMeta.text = if (entry.fileExists) {
+            val locale = AppLanguage.activeLocale(context)
             val dateFormat = SimpleDateFormat(
                 context.getString(R.string.history_date_pattern),
-                Locale.getDefault(),
+                locale,
             )
             context.getString(
                 R.string.history_meta_format,
-                formatSize(entry.fileSize),
+                formatSize(locale, entry.fileSize),
                 dateFormat.format(Date(record.createdAt)),
             )
         } else {
@@ -106,12 +107,12 @@ class HistoryAdapter(
         popup.show()
     }
 
-    private fun formatSize(bytes: Long): String {
+    private fun formatSize(locale: Locale, bytes: Long): String {
         val mb = bytes / (1024.0 * 1024.0)
         return if (mb >= 1.0) {
-            String.format(Locale.getDefault(), "%.1f MB", mb)
+            String.format(locale, "%.1f MB", mb)
         } else {
-            String.format(Locale.getDefault(), "%.0f KB", bytes / 1024.0)
+            String.format(locale, "%.0f KB", bytes / 1024.0)
         }
     }
 

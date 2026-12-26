@@ -168,6 +168,10 @@
     <!-- Pengaturan -->
     <string name="title_settings">Pengaturan</string>
     <string name="settings_group_general">Umum</string>
+    <string name="settings_language">Bahasa / 语言</string>
+    <string name="language_zh_cn">简体中文</string>
+    <string name="language_id">Bahasa Indonesia</string>
+    <string name="language_system">Ikuti sistem</string>
     <string name="settings_group_cloning">Cloning</string>
     <string name="settings_dark_mode">Gunakan dark mode</string>
     <string name="settings_dark_mode_desc">Tema gelap (disarankan)</string>

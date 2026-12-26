@@ -26,7 +26,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.util.Locale
 
 /**
  * Layar 3 "Proses Cloning" and Layar 4 "Selesai": executes single or multi-clone
@@ -680,11 +679,12 @@ class CloneProgressActivity : AppCompatActivity() {
     // ------------------------------------------------------------------ utils
 
     private fun formatSize(bytes: Long): String {
+        val locale = AppLanguage.activeLocale(this)
         val mb = bytes / (1024.0 * 1024.0)
         return if (mb >= 1.0) {
-            String.format(Locale.getDefault(), "%.1f MB", mb)
+            String.format(locale, "%.1f MB", mb)
         } else {
-            String.format(Locale.getDefault(), "%.0f KB", bytes / 1024.0)
+            String.format(locale, "%.0f KB", bytes / 1024.0)
         }
     }
 

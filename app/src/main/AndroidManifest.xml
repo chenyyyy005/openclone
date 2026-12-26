@@ -18,6 +18,7 @@
     -->
 
     <application
+        android:name=".OpenCloneApp"
         android:allowBackup="false"
         android:largeHeap="true"
         android:icon="@mipmap/ic_launcher"
@@ -70,6 +71,16 @@
         <receiver
             android:name=".InstallStatusReceiver"
             android:exported="false" />
+
+        <!-- Persist per-app language selection on Android 8–12 (API < 33). -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
 
         <!-- Hand the rewritten APK to the package installer on API 24+. -->
         <provider

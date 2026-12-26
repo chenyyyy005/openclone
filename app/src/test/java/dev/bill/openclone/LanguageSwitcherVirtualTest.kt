@@ -84,34 +84,76 @@ class LanguageSwitcherVirtualTest {
     }
 
     @Test
-    fun `virtual runtime verifies English, Chinese, Indonesian slide-down switching and 4 core screens`() {
+    fun `virtual runtime verifies all 14 languages, RTL Arabic, slide-down switcher, and core screens`() {
         val app = RuntimeEnvironment.getApplication()
 
-        // 0. On an en-US device, Follow system resolves to values-en (English).
-        val enMainCtrl = Robolectric.buildActivity(MainActivity::class.java).setup()
-        drainUi()
-        val enMain = enMainCtrl.get()
-        assertEquals("Manage and clone your apps", enMain.getString(R.string.brand_tagline))
-        assertEquals("All", enMain.findViewById<TextView>(R.id.chipAll).text.toString())
-        assertEquals("Apps", enMain.findViewById<TextView>(R.id.navAppsLabel).text.toString())
-        assertEquals("Settings", enMain.findViewById<TextView>(R.id.navSettingsLabel).text.toString())
+        // 0. Verify all 14 languages resolve accurately via slide-down selection.
+        val expectedSettings = linkedMapOf(
+            AppLanguage.Option.ENGLISH to Triple("Settings", "Language", "English"),
+            AppLanguage.Option.CHINESE_SIMPLIFIED to Triple("设置", "语言", "简体中文"),
+            AppLanguage.Option.CHINESE_TRADITIONAL to Triple("設定", "語言", "繁體中文"),
+            AppLanguage.Option.INDONESIAN to Triple("Pengaturan", "Bahasa", "Bahasa Indonesia"),
+            AppLanguage.Option.SPANISH to Triple("Ajustes", "Idioma", "Español"),
+            AppLanguage.Option.PORTUGUESE to Triple("Configurações", "Idioma", "Português"),
+            AppLanguage.Option.RUSSIAN to Triple("Настройки", "Язык", "Русский"),
+            AppLanguage.Option.JAPANESE to Triple("設定", "言語", "日本語"),
+            AppLanguage.Option.KOREAN to Triple("설정", "언어", "한국어"),
+            AppLanguage.Option.HINDI to Triple("सेटिंग्स", "भाषा", "हिन्दी"),
+            AppLanguage.Option.GERMAN to Triple("Einstellungen", "Sprache", "Deutsch"),
+            AppLanguage.Option.FRENCH to Triple("Paramètres", "Langue", "Français"),
+            AppLanguage.Option.VIETNAMESE to Triple("Cài đặt", "Ngôn ngữ", "Tiếng Việt"),
+            AppLanguage.Option.ARABIC to Triple("الإعدادات", "اللغة", "العربية"),
+        )
 
-        // Open Settings in English (Follow system) -> slide down -> pick 简体中文.
-        val sEnSysCtrl = Robolectric.buildActivity(SettingsActivity::class.java).setup()
+        var currentSettings = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
         drainUi()
-        val sEnSys = sEnSysCtrl.get()
-        assertEquals("Settings", sEnSys.getString(R.string.title_settings))
-        assertEquals("Language", sEnSys.getString(R.string.settings_language))
-        assertEquals("Follow system", sEnSys.findViewById<TextView>(R.id.languageValue).text.toString())
-        assertEquals(View.GONE, sEnSys.findViewById<View>(R.id.languageOptions).visibility)
+        assertEquals(View.GONE, currentSettings.findViewById<View>(R.id.languageOptions).visibility)
+        assertEquals(
+            AppLanguage.Option.entries.size,
+            currentSettings.findViewById<android.widget.LinearLayout>(R.id.languageOptionsList).childCount,
+        )
 
-        sEnSys.findViewById<View>(R.id.languageRow).performClick()
+        for ((option, expected) in expectedSettings) {
+            currentSettings.findViewById<View>(R.id.languageRow).performClick()
+            drainUi()
+            val optionRow = currentSettings.findViewById<View>(R.id.languageOptionsList)
+                .findViewWithTag<View>(option.tag)
+            assertTrue("Missing slide-down row for ${option.name}", optionRow != null)
+            optionRow.performClick()
+            drainUi()
+            assertEquals(option, AppLanguage.current(currentSettings))
+
+            currentSettings = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+            drainUi()
+            currentSettings.findViewById<TextView>(R.id.storageValue).text =
+                "/data/user/0/dev.bill.openclone/files/clones"
+            assertEquals("title_settings mismatch for ${option.name}", expected.first, currentSettings.getString(R.string.title_settings))
+            assertEquals("settings_language mismatch for ${option.name}", expected.second, currentSettings.getString(R.string.settings_language))
+            assertEquals("languageValue mismatch for ${option.name}", expected.third, currentSettings.findViewById<TextView>(R.id.languageValue).text.toString())
+
+            if (option == AppLanguage.Option.ARABIC) {
+                assertEquals(
+                    "Arabic must activate RTL layout direction",
+                    View.LAYOUT_DIRECTION_RTL,
+                    currentSettings.resources.configuration.layoutDirection,
+                )
+                currentSettings.findViewById<View>(R.id.languageRow).performClick()
+                drainUi()
+                captureActivity(currentSettings, "05_settings_ar_rtl.png")
+                currentSettings.findViewById<View>(R.id.languageRow).performClick()
+                drainUi()
+            } else if (option == AppLanguage.Option.ENGLISH) {
+                currentSettings.findViewById<View>(R.id.languageRow).performClick()
+                drainUi()
+                captureActivity(currentSettings, "06_settings_en.png")
+                currentSettings.findViewById<View>(R.id.languageRow).performClick()
+                drainUi()
+            }
+        }
+
+        // Switch to Simplified Chinese for the 4 core README showcase screens.
+        AppLanguage.select(app, AppLanguage.Option.CHINESE_SIMPLIFIED)
         drainUi()
-        assertEquals(View.VISIBLE, sEnSys.findViewById<View>(R.id.languageOptions).visibility)
-        assertEquals(View.VISIBLE, sEnSys.findViewById<ImageView>(R.id.langCheckSystem).visibility)
-        sEnSys.findViewById<View>(R.id.langOptionZh).performClick()
-        drainUi()
-        assertEquals(AppLanguage.Option.CHINESE, AppLanguage.current(sEnSys))
 
         // 1. MainActivity in Simplified Chinese.
         val mainCtrl = Robolectric.buildActivity(MainActivity::class.java).setup()
@@ -156,63 +198,31 @@ class LanguageSwitcherVirtualTest {
         assertEquals("分身历史", hist.getString(R.string.title_history))
         captureActivity(hist, "03_history_zh.png")
 
-        // 4. SettingsActivity in Chinese with all 4 slide-down options visible.
+        // 4. SettingsActivity in Chinese with the 14-language slide-down open.
         val sZhCtrl = Robolectric.buildActivity(SettingsActivity::class.java).setup()
         drainUi()
         val sZh = sZhCtrl.get()
         sZh.findViewById<TextView>(R.id.storageValue).text = "/data/user/0/dev.bill.openclone/files/clones"
-        assertEquals("设置", sZh.getString(R.string.title_settings))
-        assertEquals("语言", sZh.getString(R.string.settings_language))
-        assertEquals("简体中文", sZh.findViewById<TextView>(R.id.languageValue).text.toString())
         sZh.findViewById<View>(R.id.languageRow).performClick()
         drainUi()
-        assertEquals(View.VISIBLE, sZh.findViewById<ImageView>(R.id.langCheckZh).visibility)
+        val zhRow = sZh.findViewById<View>(R.id.languageOptionsList)
+            .findViewWithTag<View>(AppLanguage.Option.CHINESE_SIMPLIFIED.tag)
+        assertEquals(View.VISIBLE, zhRow.findViewById<ImageView>(R.id.langCheck).visibility)
         captureActivity(sZh, "04_settings_switched_zh.png")
 
-        // 5. Switch explicitly to English via slide-down.
-        sZh.findViewById<View>(R.id.langOptionEn).performClick()
-        drainUi()
-        assertEquals(AppLanguage.Option.ENGLISH, AppLanguage.current(sZh))
-
-        val sEnCtrl = Robolectric.buildActivity(SettingsActivity::class.java).setup()
-        drainUi()
-        val sEn = sEnCtrl.get()
-        sEn.findViewById<TextView>(R.id.storageValue).text = "/data/user/0/dev.bill.openclone/files/clones"
-        assertEquals("Settings", sEn.getString(R.string.title_settings))
-        assertEquals("Language", sEn.getString(R.string.settings_language))
-        assertEquals("English", sEn.findViewById<TextView>(R.id.languageValue).text.toString())
-        sEn.findViewById<View>(R.id.languageRow).performClick()
-        drainUi()
-        assertEquals(View.VISIBLE, sEn.findViewById<ImageView>(R.id.langCheckEn).visibility)
-        captureActivity(sEn, "05_settings_en.png")
-
-        // 6. Switch explicitly to Bahasa Indonesia via slide-down.
-        sEn.findViewById<View>(R.id.langOptionId).performClick()
-        drainUi()
-        assertEquals(AppLanguage.Option.INDONESIAN, AppLanguage.current(sEn))
-
-        val sIdCtrl = Robolectric.buildActivity(SettingsActivity::class.java).setup()
-        drainUi()
-        val sId = sIdCtrl.get()
-        assertEquals("Pengaturan", sId.getString(R.string.title_settings))
-        assertEquals("Bahasa", sId.getString(R.string.settings_language))
-        sId.findViewById<View>(R.id.languageRow).performClick()
-        drainUi()
-        assertEquals(View.VISIBLE, sId.findViewById<ImageView>(R.id.langCheckId).visibility)
-
         val files = screenshotDir.listFiles()?.filter { it.extension == "png" }.orEmpty()
-        assertTrue("Expected screenshots, got ${files.size}", files.size >= 5)
+        assertTrue("Expected screenshots, got ${files.size}", files.size >= 6)
     }
 
     @Test
-    @Config(sdk = [32], qualifiers = "fr-rFR-w390dp-h800dp-xhdpi")
-    fun `unsupported system locale falls back to default Simplified Chinese`() {
+    @Config(sdk = [32], qualifiers = "sv-rSE-w390dp-h800dp-xhdpi")
+    fun `unsupported system locale falls back to default English`() {
         val mainCtrl = Robolectric.buildActivity(MainActivity::class.java).setup()
         drainUi()
         val main = mainCtrl.get()
-        assertEquals("管理并创建应用分身", main.getString(R.string.brand_tagline))
-        assertEquals("应用", main.findViewById<TextView>(R.id.navAppsLabel).text.toString())
-        assertEquals("设置", main.findViewById<TextView>(R.id.navSettingsLabel).text.toString())
+        assertEquals("Manage and clone your apps", main.getString(R.string.brand_tagline))
+        assertEquals("Apps", main.findViewById<TextView>(R.id.navAppsLabel).text.toString())
+        assertEquals("Settings", main.findViewById<TextView>(R.id.navSettingsLabel).text.toString())
     }
 
     private fun drainUi() {

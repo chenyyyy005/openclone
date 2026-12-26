@@ -13,6 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dev.bill.openclone.databinding.ActivitySettingsBinding
 import dev.bill.openclone.databinding.DialogKeystorePasswordBinding
+import dev.bill.openclone.databinding.ItemLanguageOptionBinding
 import java.io.File
 import java.io.IOException
 import java.text.SimpleDateFormat
@@ -46,6 +47,7 @@ class SettingsActivity : AppLanguage.Activity() {
     private var pendingExportPassword: CharArray? = null
 
     private var languageExpanded = false
+    private val languageRowBindings = linkedMapOf<AppLanguage.Option, ItemLanguageOptionBinding>()
 
     private val dateFormat by lazy {
         SimpleDateFormat(getString(R.string.keystore_date_pattern), AppLanguage.activeLocale(this))
@@ -141,10 +143,21 @@ class SettingsActivity : AppLanguage.Activity() {
             languageExpanded = !languageExpanded
             renderLanguageDropdown(animateChevron = true)
         }
-        binding.langOptionZh.setOnClickListener { chooseLanguage(AppLanguage.Option.CHINESE) }
-        binding.langOptionEn.setOnClickListener { chooseLanguage(AppLanguage.Option.ENGLISH) }
-        binding.langOptionId.setOnClickListener { chooseLanguage(AppLanguage.Option.INDONESIAN) }
-        binding.langOptionSystem.setOnClickListener { chooseLanguage(AppLanguage.Option.SYSTEM) }
+
+        binding.languageOptionsList.removeAllViews()
+        languageRowBindings.clear()
+        for (option in AppLanguage.Option.entries) {
+            val rowBinding = ItemLanguageOptionBinding.inflate(
+                layoutInflater,
+                binding.languageOptionsList,
+                false,
+            )
+            rowBinding.root.tag = option.tag
+            rowBinding.langLabel.text = option.displayName(this)
+            rowBinding.root.setOnClickListener { chooseLanguage(option) }
+            binding.languageOptionsList.addView(rowBinding.root)
+            languageRowBindings[option] = rowBinding
+        }
 
         renderLanguageSelection()
         renderLanguageDropdown(animateChevron = false)
@@ -179,24 +192,16 @@ class SettingsActivity : AppLanguage.Activity() {
 
     private fun renderLanguageSelection() {
         val current = AppLanguage.current(this)
-        binding.languageValue.text = when (current) {
-            AppLanguage.Option.CHINESE -> getString(R.string.language_zh_cn)
-            AppLanguage.Option.ENGLISH -> getString(R.string.language_en)
-            AppLanguage.Option.INDONESIAN -> getString(R.string.language_id)
-            AppLanguage.Option.SYSTEM -> getString(R.string.language_system)
-        }
+        binding.languageValue.text = current.displayName(this)
         val activeColor = ContextCompat.getColor(this, R.color.accent_white)
         val inactiveColor = ContextCompat.getColor(this, R.color.text_secondary)
 
-        binding.langLabelZh.setTextColor(if (current == AppLanguage.Option.CHINESE) activeColor else inactiveColor)
-        binding.langLabelEn.setTextColor(if (current == AppLanguage.Option.ENGLISH) activeColor else inactiveColor)
-        binding.langLabelId.setTextColor(if (current == AppLanguage.Option.INDONESIAN) activeColor else inactiveColor)
-        binding.langLabelSystem.setTextColor(if (current == AppLanguage.Option.SYSTEM) activeColor else inactiveColor)
-
-        binding.langCheckZh.visibility = if (current == AppLanguage.Option.CHINESE) View.VISIBLE else View.INVISIBLE
-        binding.langCheckEn.visibility = if (current == AppLanguage.Option.ENGLISH) View.VISIBLE else View.INVISIBLE
-        binding.langCheckId.visibility = if (current == AppLanguage.Option.INDONESIAN) View.VISIBLE else View.INVISIBLE
-        binding.langCheckSystem.visibility = if (current == AppLanguage.Option.SYSTEM) View.VISIBLE else View.INVISIBLE
+        for ((option, rowBinding) in languageRowBindings) {
+            val selected = option == current
+            rowBinding.langLabel.text = option.displayName(this)
+            rowBinding.langLabel.setTextColor(if (selected) activeColor else inactiveColor)
+            rowBinding.langCheck.visibility = if (selected) View.VISIBLE else View.INVISIBLE
+        }
     }
 
     /**

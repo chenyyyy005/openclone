@@ -26,17 +26,17 @@
 
 OpenClone 可以把 Android 手机上已经安装的应用，直接重打包成一个新的独立 APK。生成的分身拥有新的包名，并使用 OpenClone 管理的本地密钥重新签名，因此系统会把它视为独立应用，适合双开账号或隔离测试，不会改动原应用数据。
 
-本仓库是基于 [Nbill27/openclone](https://github.com/Nbill27/openclone)（`v0.4.5`）维护的**简体中文分支**（版本号格式为 `<上游版本>-build<N>`，当前为 `0.4.5-build1`），重点补充了三项改动：
+本仓库是基于 [Nbill27/openclone](https://github.com/Nbill27/openclone)（`v0.4.5`）维护的**多语言国际版分支**（版本号格式为 `<上游版本>-build<N>`，当前为 `0.4.5-build2`），重点补充了三项改动：
 
-- 将默认界面资源 `values/` 切换为简体中文（未匹配其他语言时默认显示中文），同时合入上游 PR #4 英文翻译，并在设置页顶部新增点击下滑语言切换，可在 **简体中文 / English / Bahasa Indonesia / 跟随系统** 间即时切换（完整保留 `values-zh/`、`values-en/`、`values-in/` 资源）。
-- 将克隆进度提示、引擎报错、安装错误码，以及历史记录与密钥详情中的日期和文件大小改为随当前应用语言适配。
-- 将本分支协议调整为 [GNU GPL v3.0](LICENSE)，并在 [LICENSE-MIT](LICENSE-MIT) 中完整保留上游原作者 Nabil Deja 的 MIT 版权与许可声明。
+- **内置 14 种全球常用语言与 RTL 适配**：默认兜底语言为 English（`values/`），自动跟随系统并在设置页顶部提供点击下滑语言切换，覆盖 **简体中文、繁體中文、English、Bahasa Indonesia、Español、Português、Русский、日本語、한국어、हिन्दी、Deutsch、Français、Tiếng Việt、العربية（RTL）**，并接入 Android 13+ 系统级单应用语言配置（`locales_config.xml`）。
+- **全流程本地化适配**：克隆进度提示、引擎报错、安装错误码，以及历史记录与密钥详情中的日期和文件大小均随当前应用语言切换。
+- **开源协议更新**：将本分支协议调整为 [GNU GPL v3.0](LICENSE)，并在 [LICENSE-MIT](LICENSE-MIT) 中完整保留上游原作者 Nabil Deja 的 MIT 版权与许可声明。
 
 ---
 
 ## 界面预览
 
-> 以下为 `0.4.5-build1` 在 Android 虚拟运行环境下的实测界面截图。
+> 以下为 `0.4.5-build2` 在 Android 虚拟运行环境下的实测界面截图。
 
 | 应用列表 | 分身配置 |
 |:---:|:---:|
@@ -83,7 +83,7 @@ OpenClone 可以把 Android 手机上已经安装的应用，直接重打包成�
 | 兼容模式 | 默认开启，重写清单标识后同步在 `classes*.dex` 中就地适配厂商 Authority、自定义权限与账号类型 |
 | 历史管理 | 保存本地分身记录与安装包，支持搜索、按可用状态筛选、重新安装、系统分享与删除 |
 | 密钥备份 | 查看签名证书主体、算法、有效期与 SHA-256 指纹，支持带密码导出 `.p12` 与换机导入恢复 |
-| 语言切换 | 默认简体中文界面，支持在设置页顶部点击下滑切换「简体中文 / English / Bahasa Indonesia / 跟随系统」 |
+| 语言切换 | 内置 14 种常用语言（含阿拉伯语 RTL 镜像适配）与 English 默认兜底，支持设置页下滑即时切换及 Android 13+ 系统单应用语言 |
 
 ---
 

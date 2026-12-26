@@ -6,9 +6,9 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-val appVersionCode = 10
+val appVersionCode = 11
 val upstreamVersion = "0.4.5"
-val buildNumber = 1
+val buildNumber = 2
 val appVersionName = "$upstreamVersion-build$buildNumber"
 val isReleaseTag = System.getenv("GITHUB_REF_TYPE") == "tag"
 val testBuildTag = if (isReleaseTag) {

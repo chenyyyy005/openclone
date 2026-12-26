@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Simplified Chinese strings catalog (zh, zh-CN, zh-SG). -->
 <resources>
     <string name="app_name">OpenClone</string>
     <string name="app_name_initials">OC</string>
-
-    <!-- 品牌与导航 -->
     <string name="brand_tagline">管理并创建应用分身</string>
     <string name="nav_apps">应用</string>
     <string name="nav_history">历史</string>
@@ -14,8 +13,6 @@
     <string name="cd_app_icon">应用图标</string>
     <string name="cd_more">更多选项</string>
     <string name="cd_external_link">打开链接</string>
-
-    <!-- 首页 -->
     <string name="search_apps_hint">搜索已安装应用…</string>
     <string name="search_history_hint">搜索分身历史…</string>
     <string name="search_picker_hint">搜索应用…</string>
@@ -27,8 +24,6 @@
     <string name="installed_apps_count">已安装应用（%1$d）</string>
     <string name="clone_action">分身</string>
     <string name="empty_apps">未找到匹配的应用。</string>
-
-    <!-- 创建分身 -->
     <string name="title_new_clone">创建分身</string>
     <string name="config_section">分身配置</string>
     <string name="label_clone_count">分身数量（最多 20 个）</string>
@@ -70,8 +65,6 @@
     <string name="error_engine_read_package">无法从 APK 读取包名</string>
     <string name="error_engine_source_missing">未找到原版 APK 文件：%1$s</string>
     <string name="error_engine_sign_empty">签名失败，输出文件为空</string>
-
-    <!-- 创建进度 -->
     <string name="title_clone_progress">正在创建分身</string>
     <string name="progress_headline">正在处理…</string>
     <string name="progress_batch_headline">正在创建第 %1$d / %2$d 个分身</string>
@@ -92,8 +85,6 @@
     <string name="step_sign">签名 APK</string>
     <string name="step_finalize">完成构建</string>
     <string name="clone_failed">创建分身失败：%1$s</string>
-
-    <!-- 完成结果 -->
     <string name="title_clone_result">创建完成</string>
     <string name="cd_success">创建成功</string>
     <string name="success_headline">分身创建成功</string>
@@ -150,8 +141,6 @@
     <string name="identity_ad_id_kept">广告 ID 与原应用保持一致。</string>
     <string name="identity_device_profile">设备品牌与型号保持不变，无法按单个应用单独修改。</string>
     <string name="identity_network">网络环境与 IP 地址保持不变，无法按单个应用单独修改。</string>
-
-    <!-- 分身历史 -->
     <string name="title_history">分身历史</string>
     <string name="empty_history">暂无分身记录。</string>
     <string name="history_missing_file">APK 文件已不存在</string>
@@ -161,17 +150,10 @@
     <string name="history_share">分享 APK</string>
     <string name="history_delete">删除记录</string>
     <string name="history_deleted">已删除分身记录。</string>
-
-    <!-- 选择应用 -->
     <string name="title_picker">选择应用</string>
-
-    <!-- 设置 -->
     <string name="title_settings">设置</string>
     <string name="settings_group_general">常规</string>
     <string name="settings_language">语言</string>
-    <string name="language_zh_cn">简体中文</string>
-    <string name="language_en">English</string>
-    <string name="language_id">Bahasa Indonesia</string>
     <string name="language_system">跟随系统</string>
     <string name="settings_group_cloning">分身</string>
     <string name="settings_dark_mode">深色模式</string>
@@ -192,8 +174,6 @@
     <string name="action_open">打开</string>
     <string name="action_cancel">取消</string>
     <string name="action_continue">继续</string>
-
-    <!-- 设置：签名密钥 -->
     <string name="settings_group_keystore">签名密钥</string>
     <string name="settings_keystore_status">当前密钥</string>
     <string name="settings_keystore_status_none">尚未生成</string>
@@ -229,10 +209,8 @@
     <string name="keystore_detail_fingerprint">SHA-256 指纹</string>
     <string name="keystore_detail_body">%1$s：%2$s\n%3$s：%4$s\n%5$s：%6$s\n\n%7$s：\n%8$s</string>
     <string name="keystore_no_key_yet">尚未生成签名密钥。首次创建分身时会自动生成。</string>
-
-    <!-- 关于 -->
     <string name="title_about">关于</string>
-    <string name="version_label">v0.4.5-build1</string>
+    <string name="version_label">v0.4.5-build2</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">未找到可打开此链接的应用。</string>
     <string name="about_description">开源 Android 应用分身工具，\n在本地创建独立安装包。</string>

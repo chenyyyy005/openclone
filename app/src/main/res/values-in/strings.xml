@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Bahasa Indonesia strings catalog (upstream original). -->
 <resources>
     <string name="app_name">OpenClone</string>
     <string name="app_name_initials">OC</string>
-
-    <!-- Brand / navigation -->
     <string name="brand_tagline">Kelola dan buat salinan aplikasi</string>
     <string name="nav_apps">Aplikasi</string>
     <string name="nav_history">Riwayat</string>
@@ -14,8 +13,6 @@
     <string name="cd_app_icon">Ikon aplikasi</string>
     <string name="cd_more">Menu lainnya</string>
     <string name="cd_external_link">Buka tautan</string>
-
-    <!-- Beranda -->
     <string name="search_apps_hint">Cari aplikasi terpasang...</string>
     <string name="search_history_hint">Cari riwayat...</string>
     <string name="search_picker_hint">Cari aplikasi...</string>
@@ -27,8 +24,6 @@
     <string name="installed_apps_count">Aplikasi Terpasang (%1$d)</string>
     <string name="clone_action">Clone</string>
     <string name="empty_apps">Tidak ada aplikasi yang cocok.</string>
-
-    <!-- Buat Salinan -->
     <string name="title_new_clone">Buat Salinan</string>
     <string name="config_section">Konfigurasi Clone</string>
     <string name="label_clone_count">Jumlah Clone (Maks. 20)</string>
@@ -70,8 +65,6 @@
     <string name="error_engine_read_package">Tidak bisa membaca package name dari APK</string>
     <string name="error_engine_source_missing">File APK asli tidak ditemukan: %1$s</string>
     <string name="error_engine_sign_empty">Signing gagal, file hasil kosong</string>
-
-    <!-- Proses Cloning -->
     <string name="title_clone_progress">Proses Cloning</string>
     <string name="progress_headline">Sedang memproses...</string>
     <string name="progress_batch_headline">Memproses Clone %1$d dari %2$d</string>
@@ -92,8 +85,6 @@
     <string name="step_sign">Menandatangani APK</string>
     <string name="step_finalize">Finalisasi</string>
     <string name="clone_failed">Clone gagal: %1$s</string>
-
-    <!-- Selesai -->
     <string name="title_clone_result">Selesai</string>
     <string name="cd_success">Clone berhasil</string>
     <string name="success_headline">Clone Berhasil!</string>
@@ -150,8 +141,6 @@
     <string name="identity_ad_id_kept">Advertising ID tetap sama dengan aplikasi asli.</string>
     <string name="identity_device_profile">Merek dan model perangkat tetap sama, tidak bisa diubah per aplikasi.</string>
     <string name="identity_network">Jaringan dan IP tetap sama, tidak bisa diubah per aplikasi.</string>
-
-    <!-- Riwayat -->
     <string name="title_history">Riwayat Clone</string>
     <string name="empty_history">Belum ada riwayat clone.</string>
     <string name="history_missing_file">File sudah tidak tersedia</string>
@@ -161,17 +150,10 @@
     <string name="history_share">Bagikan APK</string>
     <string name="history_delete">Hapus dari riwayat</string>
     <string name="history_deleted">Riwayat dihapus.</string>
-
-    <!-- Pilih Aplikasi -->
     <string name="title_picker">Pilih Aplikasi</string>
-
-    <!-- Pengaturan -->
     <string name="title_settings">Pengaturan</string>
     <string name="settings_group_general">Umum</string>
     <string name="settings_language">Bahasa</string>
-    <string name="language_zh_cn">简体中文</string>
-    <string name="language_en">English</string>
-    <string name="language_id">Bahasa Indonesia</string>
     <string name="language_system">Ikuti sistem</string>
     <string name="settings_group_cloning">Cloning</string>
     <string name="settings_dark_mode">Gunakan dark mode</string>
@@ -192,8 +174,6 @@
     <string name="action_open">Buka</string>
     <string name="action_cancel">Batal</string>
     <string name="action_continue">Lanjut</string>
-
-    <!-- Pengaturan: kunci penandatangan -->
     <string name="settings_group_keystore">Kunci Penandatangan</string>
     <string name="settings_keystore_status">Kunci aktif</string>
     <string name="settings_keystore_status_none">Belum dibuat</string>
@@ -229,10 +209,8 @@
     <string name="keystore_detail_fingerprint">Sidik SHA-256</string>
     <string name="keystore_detail_body">%1$s: %2$s\n%3$s: %4$s\n%5$s: %6$s\n\n%7$s:\n%8$s</string>
     <string name="keystore_no_key_yet">Belum ada kunci. Kunci dibuat otomatis saat clone pertama.</string>
-
-    <!-- Tentang -->
     <string name="title_about">Tentang</string>
-    <string name="version_label">v0.4.5-build1</string>
+    <string name="version_label">v0.4.5-build2</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">Tidak ada aplikasi untuk membuka tautan ini.</string>
     <string name="about_description">Aplikasi open-source untuk membuat\nsalinan aplikasi Android.</string>

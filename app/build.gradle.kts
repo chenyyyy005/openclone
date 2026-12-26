@@ -8,9 +8,8 @@ plugins {
 
 val appVersionCode = 10
 val upstreamVersion = "0.4.5"
-val zhBuildNumber = 1
-val appVersionName = "$upstreamVersion zh build$zhBuildNumber"
-val archiveVersionSlug = "$upstreamVersion-zh-build$zhBuildNumber"
+val buildNumber = 1
+val appVersionName = "$upstreamVersion-build$buildNumber"
 val isReleaseTag = System.getenv("GITHUB_REF_TYPE") == "tag"
 val testBuildTag = if (isReleaseTag) {
     null
@@ -23,7 +22,7 @@ val testBuildTag = if (isReleaseTag) {
 }
 
 base {
-    archivesName.set("OpenClone-$archiveVersionSlug")
+    archivesName.set("OpenClone-$appVersionName")
 }
 
 /**

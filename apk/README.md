@@ -34,15 +34,15 @@ adb install -r OpenClone-<version>-release.apk
 
 ## 发布新版本
 
-本分支版本采用 `<上游版本> zh build<N>` 格式（例如 `0.4.5 zh build1`、`0.4.5 zh build2`、`0.4.6 zh build1`）：
+本分支版本采用 `<上游版本>-build<N>` 格式（例如 `0.4.5-build1`、`0.4.5-build2`、`0.4.6-build1`）：
 
-1. 在 `app/build.gradle.kts` 中更新 `appVersionCode`、`upstreamVersion` 与 `zhBuildNumber`。
+1. 在 `app/build.gradle.kts` 中更新 `appVersionCode`、`upstreamVersion` 与 `buildNumber`。
 2. 推送到 `main` 分支并等待 CI 检查通过。
-3. 按 `v<上游版本>-zh-build<N>` 打标签并推送，创建标题为 `OpenClone <上游版本> zh build<N>` 的 GitHub Release：
+3. 按 `v<上游版本>-build<N>` 打标签并推送，创建标题为 `OpenClone <上游版本>-build<N>` 的 GitHub Release：
 
 ```bash
-git tag v0.4.5-zh-build1
-git push origin v0.4.5-zh-build1
+git tag v0.4.5-build1
+git push origin v0.4.5-build1
 ```
 
-`.github/workflows/build.yml` 会自动构建 APK 并上传到对应的 GitHub Release。非标签的测试构建可在本地通过 `-PtestVersion=vN` 或在 CI 中按运行号自动附加 `-vN` 测试后缀；正式发版标签保持干净文件名（例如 `OpenClone-0.4.5-zh-build1-debug.apk` 或 `OpenClone-0.4.5-zh-build1-release.apk`）。
+`.github/workflows/build.yml` 会自动构建 APK 并上传到对应的 GitHub Release。非标签的测试构建可在本地通过 `-PtestVersion=vN` 或在 CI 中按运行号自动附加 `-vN` 测试后缀；正式发版标签保持干净文件名（例如 `OpenClone-0.4.5-build1-debug.apk` 或 `OpenClone-0.4.5-build1-release.apk`）。

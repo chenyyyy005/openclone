@@ -232,7 +232,7 @@
 
     <!-- 关于 -->
     <string name="title_about">关于</string>
-    <string name="version_label">v0.4.5 zh build1</string>
+    <string name="version_label">v0.4.5-build1</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">未找到可打开此链接的应用。</string>
     <string name="about_description">开源 Android 应用分身工具，\n在本地创建独立安装包。</string>

@@ -213,7 +213,7 @@
     <string name="keystore_detail_body">%1$s: %2$s\n%3$s: %4$s\n%5$s: %6$s\n\n%7$s:\n%8$s</string>
     <string name="keystore_no_key_yet">No key yet. The key is created automatically on the first clone.</string>
     <string name="title_about">About</string>
-    <string name="version_label">v0.4.5 zh build1</string>
+    <string name="version_label">v0.4.5-build1</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">There\'s no app to open this link.</string>
     <string name="about_description">An open-source app for creating\ncopies of Android apps.</string>

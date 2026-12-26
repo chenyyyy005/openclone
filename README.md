@@ -26,7 +26,7 @@
 
 OpenClone 可以把 Android 手机上已经安装的应用，直接重打包成一个新的独立 APK。生成的分身拥有新的包名，并使用 OpenClone 管理的本地密钥重新签名，因此系统会把它视为独立应用，适合双开账号或隔离测试，不会改动原应用数据。
 
-本仓库是基于 [Nbill27/openclone](https://github.com/Nbill27/openclone)（`v0.4.5`）维护的**简体中文分支**（版本号格式为 `<上游版本> zh build<N>`，当前为 `0.4.5 zh build1`），重点补充了三项改动：
+本仓库是基于 [Nbill27/openclone](https://github.com/Nbill27/openclone)（`v0.4.5`）维护的**简体中文分支**（版本号格式为 `<上游版本>-build<N>`，当前为 `0.4.5-build1`），重点补充了三项改动：
 
 - 将默认界面资源 `values/` 切换为简体中文（未匹配其他语言时默认显示中文），同时合入上游 PR #4 英文翻译，并在设置页顶部新增点击下滑语言切换，可在 **简体中文 / English / Bahasa Indonesia / 跟随系统** 间即时切换（完整保留 `values-zh/`、`values-en/`、`values-in/` 资源）。
 - 将克隆进度提示、引擎报错、安装错误码，以及历史记录与密钥详情中的日期和文件大小改为随当前应用语言适配。
@@ -36,7 +36,7 @@ OpenClone 可以把 Android 手机上已经安装的应用，直接重打包成�
 
 ## 界面预览
 
-> 以下为 `0.4.5 zh build1` 在 Android 虚拟运行环境下的实测界面截图。
+> 以下为 `0.4.5-build1` 在 Android 虚拟运行环境下的实测界面截图。
 
 | 应用列表 | 分身配置 |
 |:---:|:---:|
@@ -121,7 +121,7 @@ Windows PowerShell 下执行：
 .\gradlew.bat testDebugUnitTest lintDebug assembleDebug
 ```
 
-Debug 安装包输出到 `app/build/outputs/apk/debug/OpenClone-<version>-zh-build<N>-debug.apk`。推送至 `main` 分支或提交 PR 时，GitHub Actions 会自动执行单元测试、Android Lint 并上传 APK 产物；推送 `v*.*.*-zh-build*` 标签会自动创建 GitHub Release。
+Debug 安装包输出到 `app/build/outputs/apk/debug/OpenClone-<version>-build<N>-debug.apk`。推送至 `main` 分支或提交 PR 时，GitHub Actions 会自动执行单元测试、Android Lint 并上传 APK 产物；推送 `v*.*.*-build*` 标签会自动创建 GitHub Release。
 
 <details>
 <summary><b>展开查看：签名 Release 构建、技术栈与项目目录结构</b></summary>

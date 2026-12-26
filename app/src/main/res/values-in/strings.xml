@@ -232,7 +232,7 @@
 
     <!-- Tentang -->
     <string name="title_about">Tentang</string>
-    <string name="version_label">v0.4.5 zh build1</string>
+    <string name="version_label">v0.4.5-build1</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">Tidak ada aplikasi untuk membuka tautan ini.</string>
     <string name="about_description">Aplikasi open-source untuk membuat\nsalinan aplikasi Android.</string>

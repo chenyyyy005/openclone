@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="410" viewBox="0 0 1200 410"
+     role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">OpenClone 中文版 — 本地开源 Android 应用分身工具</title>
+  <desc id="hero-desc">展示 OpenClone 简体中文分支的核心机制：在手机本地将已安装应用与 Split APK 合并重打包，改写包名为 .clone1 至 .clone20 并使用本地密钥签名，生成无需 Root、无广告、不联网的独立分身。</desc>
+
+  <defs>
+    <clipPath id="canvas-clip">
+      <rect x="1" y="1" width="1198" height="408" rx="24"/>
+    </clipPath>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D0D0F"/>
+      <stop offset="55%" stop-color="#111114"/>
+      <stop offset="100%" stop-color="#0B0B0D"/>
+    </linearGradient>
+    <linearGradient id="card-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#222228"/>
+      <stop offset="100%" stop-color="#17171B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Obsidian canvas + native monochrome depth waves -->
+  <g clip-path="url(#canvas-clip)">
+    <rect x="0" y="0" width="1200" height="410" fill="url(#bg-grad)"/>
+    <path d="M -40 315 C 220 245, 440 350, 740 270 C 940 218, 1080 120, 1240 60 L 1240 430 L -40 430 Z"
+          fill="#141418"/>
+    <path d="M -40 365 C 280 315, 560 395, 860 315 C 1020 272, 1125 220, 1240 165 L 1240 430 L -40 430 Z"
+          fill="#19191E" opacity="0.72"/>
+    <path d="M 642 36 L 642 374" stroke="#24242A" stroke-width="1" stroke-dasharray="4 6"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="408" rx="24" fill="none" stroke="#2A2A2F" stroke-width="1.5"/>
+
+  <!-- Left column: Identity & Value -->
+  <g id="title-block" transform="translate(56 46)">
+    <!-- Category pill -->
+    <rect x="0" y="0" width="376" height="36" rx="18" fill="#18181B" stroke="#2E2E36" stroke-width="1.2"/>
+    <circle cx="20" cy="18" r="4.5" fill="#3DDC84"/>
+    <text x="36" y="24"
+          font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', -apple-system, BlinkMacSystemFont, sans-serif"
+          font-size="16" font-weight="500" fill="#D4D4D8" letter-spacing="0.3">Android 应用分身 · 简体中文分支 · GPL-3.0</text>
+
+    <!-- Brand mark + Name -->
+    <g transform="translate(0 64)">
+      <!-- Native interlocking OC squircle emblem -->
+      <rect x="0" y="0" width="70" height="70" rx="18" fill="#18181B" stroke="#383842" stroke-width="1.5"/>
+      <g transform="translate(35 35)">
+        <circle cx="-9" cy="0" r="14" fill="none" stroke="#FFFFFF" stroke-width="6.5"/>
+        <path d="M 21 -8 A 14 14 0 1 0 21 8" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="butt"/>
+        <path d="M -2 -12.2 A 14 14 0 0 1 5 0" fill="none" stroke="#18181B" stroke-width="10"/>
+        <path d="M -2 -12.2 A 14 14 0 0 1 5 0" fill="none" stroke="#FFFFFF" stroke-width="6.5"/>
+      </g>
+
+      <text x="88" y="53"
+            font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+            font-size="56" font-weight="700" fill="#FFFFFF" letter-spacing="-0.8">OpenClone</text>
+
+      <!-- Chinese edition tag -->
+      <rect x="404" y="18" width="94" height="34" rx="10" fill="#FFFFFF"/>
+      <text x="451" y="42" text-anchor="middle"
+            font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', sans-serif"
+            font-size="19" font-weight="700" fill="#0D0D0F">中文版</text>
+    </g>
+
+    <!-- Plain-language value proposition -->
+    <text x="0" y="184"
+          font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', sans-serif"
+          font-size="24" font-weight="500" fill="#F4F4F5">在手机本地将已安装应用重打包为独立分身</text>
+    <text x="0" y="220"
+          font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'MiSans', 'PingFang SC', 'Microsoft YaHei UI', sans-serif"
+          font-size="20" font-weight="400" fill="#9A9AA0">无需 Root、无广告、不联网，默认全简体中文界面</text>
+
+    <!-- Key factual pills -->
+    <g transform="translate(0 256)">
+      <rect x="0" y="0" width="158" height="40" rx="20" fill="#18181B" stroke="#2D2D35" stroke-width="1.2"/>
+      <text x="79" y="26" text-anchor="middle"
+            font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI', sans-serif"
+            font-size="18" font-weight="500" fill="#E4E4E7">Android 8.0+</text>
+
+      <rect x="170" y="0" width="168" height="40" rx="20" fill="#18181B" stroke="#2D2D35" stroke-width="1.2"/>
+      <text x="254" y="26" text-anchor="middle"
+            font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI', sans-serif"
+            font-size="18" font-weight="500" fill="#E4E4E7">1–20 批量分身</text>
+
+      <rect x="350" y="0" width="142" height="40" rx="20" fill="#18181B" stroke="#2D2D35" stroke-width="1.2"/>
+      <text x="421" y="26" text-anchor="middle"
+            font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI', sans-serif"
+            font-size="18" font-weight="500" fill="#E4E4E7">零网络权限</text>
+    </g>
+  </g>
+
+  <!-- Right column: Native Package Rewrite Proof -->
+  <g id="project-proof" transform="translate(674 36)">
+    <text x="4" y="14"
+          font-family="'Cascadia Mono', 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="16" font-weight="600" fill="#71717A" letter-spacing="1">LOCAL PACKAGE IDENTITY REWRITE</text>
+
+    <!-- Original app card -->
+    <g transform="translate(0 28)">
+      <rect x="0" y="0" width="470" height="88" rx="16" fill="#16161A" stroke="#2C2C34" stroke-width="1.2"/>
+      <rect x="18" y="18" width="52" height="52" rx="14" fill="#202026" stroke="#34343D" stroke-width="1.2"/>
+      <rect x="31" y="31" width="10" height="10" rx="2.5" fill="#A1A1AA"/>
+      <rect x="45" y="31" width="10" height="10" rx="2.5" fill="#A1A1AA"/>
+      <rect x="31" y="45" width="10" height="10" rx="2.5" fill="#A1A1AA"/>
+      <rect x="45" y="45" width="10" height="10" rx="2.5" fill="#68686F"/>
+
+      <text x="86" y="40"
+            font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI', sans-serif"
+            font-size="20" font-weight="600" fill="#FFFFFF">原版应用</text>
+      <rect x="180" y="18" width="112" height="28" rx="14" fill="#23232A"/>
+      <text x="236" y="38" text-anchor="middle"
+            font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI', sans-serif"
+            font-size="16" fill="#A1A1AA">原数据不变</text>
+
+      <text x="86" y="69"
+            font-family="'Cascadia Mono', 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+            font-size="18" fill="#9A9AA0">com.example.app  ·  Split ×3</text>
+    </g>
+
+    <!-- Transform connector -->
+    <g transform="translate(0 116)">
+      <line x1="44" y1="0" x2="44" y2="48" stroke="#52525B" stroke-width="1.8" stroke-dasharray="4 4"/>
+      <path d="M 38 41 L 44 49 L 50 41" fill="none" stroke="#A1A1AA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="68" y="8" width="402" height="36" rx="18" fill="#1D1D23" stroke="#34343E" stroke-width="1.2"/>
+      <text x="269" y="32" text-anchor="middle"
+            font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI', sans-serif"
+            font-size="18" font-weight="500" fill="#E4E4E7">合并单包 · 改包名 · DEX 适配 · 重签名</text>
+    </g>
+
+    <!-- Back stacked clone card (.clone2 .. .clone20) -->
+    <g transform="translate(14 278)">
+      <rect x="0" y="0" width="442" height="58" rx="14" fill="#131317" stroke="#282830" stroke-width="1.2"/>
+      <text x="22" y="38"
+            font-family="'Cascadia Mono', 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+            font-size="18" fill="#8A8A94">com.example.app.clone2  …  .clone20</text>
+    </g>
+
+    <!-- Front active clone card (.clone1) -->
+    <g transform="translate(0 168)">
+      <rect x="0" y="0" width="470" height="114" rx="16" fill="url(#card-accent)" stroke="#E4E4E7" stroke-opacity="0.45" stroke-width="1.4"/>
+      <rect x="18" y="22" width="52" height="52" rx="14" fill="#FFFFFF"/>
+      <g transform="translate(44 48)">
+        <circle cx="-6" cy="0" r="9.5" fill="none" stroke="#0D0D0F" stroke-width="4.2"/>
+        <path d="M 14 -5 A 9.5 9.5 0 1 0 14 5" fill="none" stroke="#0D0D0F" stroke-width="4.2"/>
+      </g>
+
+      <text x="86" y="42"
+            font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI', sans-serif"
+            font-size="21" font-weight="700" fill="#FFFFFF">独立分身副本</text>
+      <rect x="226" y="19" width="108" height="28" rx="14" fill="#FFFFFF"/>
+      <text x="280" y="39" text-anchor="middle"
+            font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI', sans-serif"
+            font-size="16" font-weight="700" fill="#0D0D0F">独立共存</text>
+
+      <text x="86" y="72"
+            font-family="'Cascadia Mono', 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+            font-size="18" font-weight="600" fill="#F4F4F5">com.example.app.clone1</text>
+
+      <circle cx="92" cy="96" r="4" fill="#3DDC84"/>
+      <text x="104" y="102"
+            font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei UI', sans-serif"
+            font-size="17" fill="#A1A1AA">Android ID 隔离 · 可移除广告 ID</text>
+    </g>
+  </g>
+</svg>

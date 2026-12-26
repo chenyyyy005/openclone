@@ -1,16 +1,20 @@
 package dev.bill.openclone
 
 import android.content.Context
+import android.content.res.Configuration
+import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import java.util.Locale
 
 /**
- * Manages the in-app language preference ("简体中文" / "Bahasa Indonesia" / "跟随系统").
+ * Manages the in-app language preference
+ * ("简体中文" / "English" / "Bahasa Indonesia" / "跟随系统").
  *
  * Uses AndroidX [AppCompatDelegate.setApplicationLocales] together with a local
- * preference mirror so Android 8–12 and OEM ROMs reliably keep the selected
- * language across cold starts while Android 13+ integrates with system per-app locales.
+ * preference mirror and [Activity] base-context pinning (adapted from upstream PR #4)
+ * so Android 8–12 and OEM ROMs reliably keep the selected language across frames
+ * and cold starts while Android 13+ integrates with system per-app locales.
  */
 object AppLanguage {
 
@@ -19,6 +23,7 @@ object AppLanguage {
 
     enum class Option(val tag: String) {
         CHINESE("zh-CN"),
+        ENGLISH("en"),
         INDONESIAN("id"),
         SYSTEM("");
 
@@ -27,6 +32,7 @@ object AppLanguage {
                 val normalized = raw?.trim().orEmpty().lowercase(Locale.ROOT)
                 return when {
                     normalized.startsWith("zh") -> CHINESE
+                    normalized == "en" || normalized.startsWith("en-") -> ENGLISH
                     normalized == "id" || normalized == "in" ||
                         normalized.startsWith("id-") || normalized.startsWith("in-") -> INDONESIAN
                     else -> SYSTEM
@@ -75,6 +81,33 @@ object AppLanguage {
         } else {
             LocaleListCompat.forLanguageTags(option.tag)
         }
+        @Suppress("AppBundleLocaleChanges")
         AppCompatDelegate.setApplicationLocales(locales)
+    }
+
+    /**
+     * Base activity pinning the selected locale onto the base context so
+     * resource lookup, dialogs, and formatting agree even on OEM ROMs where
+     * the platform and AppCompat delegate momentarily diverge.
+     */
+    abstract class Activity : AppCompatActivity() {
+        override fun attachBaseContext(newBase: Context) {
+            super.attachBaseContext(withLanguage(newBase))
+        }
+
+        private fun withLanguage(base: Context): Context {
+            val activeTags = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+            val option = if (activeTags.isNotBlank()) {
+                Option.fromTag(activeTags.substringBefore(','))
+            } else {
+                val saved = base.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                    .getString(KEY_LANGUAGE, null)
+                Option.fromTag(saved)
+            }
+            if (option == Option.SYSTEM) return base
+            val config = Configuration(base.resources.configuration)
+            config.setLocale(Locale.forLanguageTag(option.tag))
+            return base.createConfigurationContext(config)
+        }
     }
 }

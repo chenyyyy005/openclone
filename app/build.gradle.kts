@@ -6,8 +6,11 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-val appVersionCode = 9
-val appVersionName = "0.4.5"
+val appVersionCode = 10
+val upstreamVersion = "0.4.5"
+val zhBuildNumber = 1
+val appVersionName = "$upstreamVersion zh build$zhBuildNumber"
+val archiveVersionSlug = "$upstreamVersion-zh-build$zhBuildNumber"
 val isReleaseTag = System.getenv("GITHUB_REF_TYPE") == "tag"
 val testBuildTag = if (isReleaseTag) {
     null
@@ -20,7 +23,7 @@ val testBuildTag = if (isReleaseTag) {
 }
 
 base {
-    archivesName.set("OpenClone-$appVersionName")
+    archivesName.set("OpenClone-$archiveVersionSlug")
 }
 
 /**

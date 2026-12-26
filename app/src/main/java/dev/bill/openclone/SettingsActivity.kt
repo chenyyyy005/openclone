@@ -8,7 +8,6 @@ import android.transition.TransitionManager
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -35,7 +34,7 @@ import kotlinx.coroutines.withContext
  * clone: without a backup, losing the key means every installed clone can
  * only be reinstalled from scratch.
  */
-class SettingsActivity : AppCompatActivity() {
+class SettingsActivity : AppLanguage.Activity() {
 
     private lateinit var binding: ActivitySettingsBinding
     private lateinit var keystoreManager: KeystoreManager
@@ -84,6 +83,7 @@ class SettingsActivity : AppCompatActivity() {
 
         binding.storageValue.text = clonesDir.absolutePath
         binding.storageRow.setOnClickListener { showStorageInfo(clonesDir) }
+        binding.aboutDesc.text = getString(R.string.settings_about_desc, versionName())
         binding.aboutRow.setOnClickListener {
             startActivity(Intent(this, AboutActivity::class.java))
         }
@@ -142,6 +142,7 @@ class SettingsActivity : AppCompatActivity() {
             renderLanguageDropdown(animateChevron = true)
         }
         binding.langOptionZh.setOnClickListener { chooseLanguage(AppLanguage.Option.CHINESE) }
+        binding.langOptionEn.setOnClickListener { chooseLanguage(AppLanguage.Option.ENGLISH) }
         binding.langOptionId.setOnClickListener { chooseLanguage(AppLanguage.Option.INDONESIAN) }
         binding.langOptionSystem.setOnClickListener { chooseLanguage(AppLanguage.Option.SYSTEM) }
 
@@ -180,6 +181,7 @@ class SettingsActivity : AppCompatActivity() {
         val current = AppLanguage.current(this)
         binding.languageValue.text = when (current) {
             AppLanguage.Option.CHINESE -> getString(R.string.language_zh_cn)
+            AppLanguage.Option.ENGLISH -> getString(R.string.language_en)
             AppLanguage.Option.INDONESIAN -> getString(R.string.language_id)
             AppLanguage.Option.SYSTEM -> getString(R.string.language_system)
         }
@@ -187,10 +189,12 @@ class SettingsActivity : AppCompatActivity() {
         val inactiveColor = ContextCompat.getColor(this, R.color.text_secondary)
 
         binding.langLabelZh.setTextColor(if (current == AppLanguage.Option.CHINESE) activeColor else inactiveColor)
+        binding.langLabelEn.setTextColor(if (current == AppLanguage.Option.ENGLISH) activeColor else inactiveColor)
         binding.langLabelId.setTextColor(if (current == AppLanguage.Option.INDONESIAN) activeColor else inactiveColor)
         binding.langLabelSystem.setTextColor(if (current == AppLanguage.Option.SYSTEM) activeColor else inactiveColor)
 
         binding.langCheckZh.visibility = if (current == AppLanguage.Option.CHINESE) View.VISIBLE else View.INVISIBLE
+        binding.langCheckEn.visibility = if (current == AppLanguage.Option.ENGLISH) View.VISIBLE else View.INVISIBLE
         binding.langCheckId.visibility = if (current == AppLanguage.Option.INDONESIAN) View.VISIBLE else View.INVISIBLE
         binding.langCheckSystem.visibility = if (current == AppLanguage.Option.SYSTEM) View.VISIBLE else View.INVISIBLE
     }
@@ -362,6 +366,13 @@ class SettingsActivity : AppCompatActivity() {
         KeystoreManager.ERROR_KEY_UNREADABLE -> getString(R.string.keystore_error_unreadable)
         else -> getString(R.string.keystore_error_unknown)
     }
+
+    private fun versionName(): String =
+        try {
+            packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
+        } catch (_: Exception) {
+            ""
+        }
 
     private fun toast(message: String) {
         if (isFinishing || isDestroyed) return

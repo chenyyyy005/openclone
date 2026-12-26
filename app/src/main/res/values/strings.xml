@@ -170,8 +170,9 @@
     <string name="settings_group_general">常规</string>
     <string name="settings_language">语言</string>
     <string name="language_zh_cn">简体中文</string>
+    <string name="language_en">English</string>
     <string name="language_id">Bahasa Indonesia</string>
-    <string name="language_system">跟随系统（默认中文）</string>
+    <string name="language_system">跟随系统</string>
     <string name="settings_group_cloning">分身</string>
     <string name="settings_dark_mode">深色模式</string>
     <string name="settings_dark_mode_desc">使用深色主题（默认）</string>
@@ -183,7 +184,7 @@
     <string name="settings_auto_sign_desc">生成 APK 后自动完成签名</string>
     <string name="settings_group_info">信息</string>
     <string name="settings_about">关于 OpenClone</string>
-    <string name="settings_about_desc">v0.4.5 • 版本、开源协议与致谢</string>
+    <string name="settings_about_desc">v%1$s • 版本、开源协议与致谢</string>
     <string name="settings_dark_only">OpenClone 目前仅提供深色主题。</string>
     <string name="settings_sign_required">APK 必须经过签名才能正常安装。</string>
     <string name="settings_storage_body">分身安装包保存在应用私有存储目录中：\n\n%1$s\n\n可通过“分身历史”随时重新安装或分享 APK。</string>
@@ -231,7 +232,7 @@
 
     <!-- 关于 -->
     <string name="title_about">关于</string>
-    <string name="version_label">v0.4.5</string>
+    <string name="version_label">v0.4.5 zh build1</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">未找到可打开此链接的应用。</string>
     <string name="about_description">开源 Android 应用分身工具，\n在本地创建独立安装包。</string>

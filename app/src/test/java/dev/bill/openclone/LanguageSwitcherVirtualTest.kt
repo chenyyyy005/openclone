@@ -84,12 +84,39 @@ class LanguageSwitcherVirtualTest {
     }
 
     @Test
-    fun `virtual runtime verifies default Chinese, 4 core screens, and slide-down language switching`() {
-        // 1. MainActivity on an en-US device defaults to Simplified Chinese.
+    fun `virtual runtime verifies English, Chinese, Indonesian slide-down switching and 4 core screens`() {
+        val app = RuntimeEnvironment.getApplication()
+
+        // 0. On an en-US device, Follow system resolves to values-en (English).
+        val enMainCtrl = Robolectric.buildActivity(MainActivity::class.java).setup()
+        drainUi()
+        val enMain = enMainCtrl.get()
+        assertEquals("Manage and clone your apps", enMain.getString(R.string.brand_tagline))
+        assertEquals("All", enMain.findViewById<TextView>(R.id.chipAll).text.toString())
+        assertEquals("Apps", enMain.findViewById<TextView>(R.id.navAppsLabel).text.toString())
+        assertEquals("Settings", enMain.findViewById<TextView>(R.id.navSettingsLabel).text.toString())
+
+        // Open Settings in English (Follow system) -> slide down -> pick 简体中文.
+        val sEnSysCtrl = Robolectric.buildActivity(SettingsActivity::class.java).setup()
+        drainUi()
+        val sEnSys = sEnSysCtrl.get()
+        assertEquals("Settings", sEnSys.getString(R.string.title_settings))
+        assertEquals("Language", sEnSys.getString(R.string.settings_language))
+        assertEquals("Follow system", sEnSys.findViewById<TextView>(R.id.languageValue).text.toString())
+        assertEquals(View.GONE, sEnSys.findViewById<View>(R.id.languageOptions).visibility)
+
+        sEnSys.findViewById<View>(R.id.languageRow).performClick()
+        drainUi()
+        assertEquals(View.VISIBLE, sEnSys.findViewById<View>(R.id.languageOptions).visibility)
+        assertEquals(View.VISIBLE, sEnSys.findViewById<ImageView>(R.id.langCheckSystem).visibility)
+        sEnSys.findViewById<View>(R.id.langOptionZh).performClick()
+        drainUi()
+        assertEquals(AppLanguage.Option.CHINESE, AppLanguage.current(sEnSys))
+
+        // 1. MainActivity in Simplified Chinese.
         val mainCtrl = Robolectric.buildActivity(MainActivity::class.java).setup()
         drainUi()
         val main = mainCtrl.get()
-
         assertEquals("管理并创建应用分身", main.getString(R.string.brand_tagline))
         assertEquals("全部", main.findViewById<TextView>(R.id.chipAll).text.toString())
         assertEquals("系统", main.findViewById<TextView>(R.id.chipSystem).text.toString())
@@ -99,7 +126,7 @@ class LanguageSwitcherVirtualTest {
         captureActivity(main, "01_main_default_zh.png")
 
         // 2. CloneConfigActivity for 微信 (with advanced options expanded for realistic proof).
-        val cfgIntent = Intent(RuntimeEnvironment.getApplication(), CloneConfigActivity::class.java)
+        val cfgIntent = Intent(app, CloneConfigActivity::class.java)
             .putExtra(CloneConfigActivity.EXTRA_ORIGINAL_PACKAGE, "com.tencent.mm")
         val cfgCtrl = Robolectric.buildActivity(CloneConfigActivity::class.java, cfgIntent).setup()
         drainUi()
@@ -111,7 +138,6 @@ class LanguageSwitcherVirtualTest {
         captureActivity(cfg, "02_clone_config_zh.png")
 
         // 3. HistoryActivity seeded with realistic cloned APKs.
-        val app = RuntimeEnvironment.getApplication()
         val clonesDir = File(app.filesDir, "clones").apply { mkdirs() }
         val store = CloneStore(app)
         val now = 1798278600000L // 2026-12-26 17:50 UTC+8
@@ -130,57 +156,63 @@ class LanguageSwitcherVirtualTest {
         assertEquals("分身历史", hist.getString(R.string.title_history))
         captureActivity(hist, "03_history_zh.png")
 
-        // 4. SettingsActivity: verify collapsed -> slide-down open -> switch Indonesian -> switch back Chinese.
-        val settingsCtrl1 = Robolectric.buildActivity(SettingsActivity::class.java).setup()
+        // 4. SettingsActivity in Chinese with all 4 slide-down options visible.
+        val sZhCtrl = Robolectric.buildActivity(SettingsActivity::class.java).setup()
         drainUi()
-        val s1 = settingsCtrl1.get()
-        // Sanitize Robolectric temp Windows path so screenshots show standard Android storage path.
-        s1.findViewById<TextView>(R.id.storageValue).text = "/data/user/0/dev.bill.openclone/files/clones"
-
-        assertEquals("设置", s1.getString(R.string.title_settings))
-        assertEquals("语言", s1.getString(R.string.settings_language))
-        assertEquals("跟随系统（默认中文）", s1.findViewById<TextView>(R.id.languageValue).text.toString())
-        assertEquals(View.GONE, s1.findViewById<View>(R.id.languageOptions).visibility)
-
-        s1.findViewById<View>(R.id.languageRow).performClick()
-        drainUi()
-        assertEquals(View.VISIBLE, s1.findViewById<View>(R.id.languageOptions).visibility)
-        assertEquals(View.VISIBLE, s1.findViewById<ImageView>(R.id.langCheckSystem).visibility)
-        captureActivity(s1, "04_settings_dropdown_zh.png")
-
-        // Switch to Bahasa Indonesia
-        s1.findViewById<View>(R.id.langOptionId).performClick()
-        drainUi()
-        assertEquals(AppLanguage.Option.INDONESIAN, AppLanguage.current(s1))
-
-        val settingsCtrlId = Robolectric.buildActivity(SettingsActivity::class.java).setup()
-        drainUi()
-        val sId = settingsCtrlId.get()
-        sId.findViewById<TextView>(R.id.storageValue).text = "/data/user/0/dev.bill.openclone/files/clones"
-        assertEquals("Pengaturan", sId.getString(R.string.title_settings))
-        assertEquals("Bahasa / 语言", sId.getString(R.string.settings_language))
-        sId.findViewById<View>(R.id.languageRow).performClick()
-        drainUi()
-        assertEquals(View.VISIBLE, sId.findViewById<ImageView>(R.id.langCheckId).visibility)
-
-        // Switch back to 简体中文
-        sId.findViewById<View>(R.id.langOptionZh).performClick()
-        drainUi()
-        assertEquals(AppLanguage.Option.CHINESE, AppLanguage.current(sId))
-
-        val settingsCtrlZh = Robolectric.buildActivity(SettingsActivity::class.java).setup()
-        drainUi()
-        val sZh = settingsCtrlZh.get()
+        val sZh = sZhCtrl.get()
         sZh.findViewById<TextView>(R.id.storageValue).text = "/data/user/0/dev.bill.openclone/files/clones"
         assertEquals("设置", sZh.getString(R.string.title_settings))
+        assertEquals("语言", sZh.getString(R.string.settings_language))
         assertEquals("简体中文", sZh.findViewById<TextView>(R.id.languageValue).text.toString())
         sZh.findViewById<View>(R.id.languageRow).performClick()
         drainUi()
         assertEquals(View.VISIBLE, sZh.findViewById<ImageView>(R.id.langCheckZh).visibility)
         captureActivity(sZh, "04_settings_switched_zh.png")
 
+        // 5. Switch explicitly to English via slide-down.
+        sZh.findViewById<View>(R.id.langOptionEn).performClick()
+        drainUi()
+        assertEquals(AppLanguage.Option.ENGLISH, AppLanguage.current(sZh))
+
+        val sEnCtrl = Robolectric.buildActivity(SettingsActivity::class.java).setup()
+        drainUi()
+        val sEn = sEnCtrl.get()
+        sEn.findViewById<TextView>(R.id.storageValue).text = "/data/user/0/dev.bill.openclone/files/clones"
+        assertEquals("Settings", sEn.getString(R.string.title_settings))
+        assertEquals("Language", sEn.getString(R.string.settings_language))
+        assertEquals("English", sEn.findViewById<TextView>(R.id.languageValue).text.toString())
+        sEn.findViewById<View>(R.id.languageRow).performClick()
+        drainUi()
+        assertEquals(View.VISIBLE, sEn.findViewById<ImageView>(R.id.langCheckEn).visibility)
+        captureActivity(sEn, "05_settings_en.png")
+
+        // 6. Switch explicitly to Bahasa Indonesia via slide-down.
+        sEn.findViewById<View>(R.id.langOptionId).performClick()
+        drainUi()
+        assertEquals(AppLanguage.Option.INDONESIAN, AppLanguage.current(sEn))
+
+        val sIdCtrl = Robolectric.buildActivity(SettingsActivity::class.java).setup()
+        drainUi()
+        val sId = sIdCtrl.get()
+        assertEquals("Pengaturan", sId.getString(R.string.title_settings))
+        assertEquals("Bahasa", sId.getString(R.string.settings_language))
+        sId.findViewById<View>(R.id.languageRow).performClick()
+        drainUi()
+        assertEquals(View.VISIBLE, sId.findViewById<ImageView>(R.id.langCheckId).visibility)
+
         val files = screenshotDir.listFiles()?.filter { it.extension == "png" }.orEmpty()
-        assertTrue("Expected screenshots, got ${files.size}", files.size >= 4)
+        assertTrue("Expected screenshots, got ${files.size}", files.size >= 5)
+    }
+
+    @Test
+    @Config(sdk = [32], qualifiers = "fr-rFR-w390dp-h800dp-xhdpi")
+    fun `unsupported system locale falls back to default Simplified Chinese`() {
+        val mainCtrl = Robolectric.buildActivity(MainActivity::class.java).setup()
+        drainUi()
+        val main = mainCtrl.get()
+        assertEquals("管理并创建应用分身", main.getString(R.string.brand_tagline))
+        assertEquals("应用", main.findViewById<TextView>(R.id.navAppsLabel).text.toString())
+        assertEquals("设置", main.findViewById<TextView>(R.id.navSettingsLabel).text.toString())
     }
 
     private fun drainUi() {

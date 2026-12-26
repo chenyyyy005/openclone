@@ -13,7 +13,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
@@ -32,7 +31,7 @@ import java.io.File
  * jobs sequentially with distinct recolored icons per clone and presents either
  * a single APK summary or a multi-clone batch installation list.
  */
-class CloneProgressActivity : AppCompatActivity() {
+class CloneProgressActivity : AppLanguage.Activity() {
 
     private lateinit var binding: ActivityCloneProgressBinding
     private var resultBinding: ActivityCloneResultBinding? = null

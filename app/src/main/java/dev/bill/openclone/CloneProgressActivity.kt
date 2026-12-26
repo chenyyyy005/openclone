@@ -47,6 +47,19 @@ class CloneProgressActivity : AppCompatActivity() {
     private val batchActionButtons = LinkedHashMap<String, TextView>()
     private var activeInstallingPackage: String? = null
 
+    private val progressSteps: List<ProgressUpdate> by lazy {
+        listOf(
+            ProgressUpdate(getString(R.string.progress_copy_apk), 1, 12),
+            ProgressUpdate(getString(R.string.progress_merge_apk), 1, 26),
+            ProgressUpdate(getString(R.string.progress_rename_package), 2, 42),
+            ProgressUpdate(getString(R.string.progress_rename_label), 2, 54),
+            ProgressUpdate(getString(R.string.progress_replace_icon), 2, 62),
+            ProgressUpdate(getString(R.string.progress_patch_dex), 2, 70),
+            ProgressUpdate(getString(R.string.progress_write_apk), 3, 80),
+            ProgressUpdate(getString(R.string.progress_sign_apk), 3, 92),
+        )
+    }
+
     private val resultBackCallback = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() = goHome()
     }
@@ -286,7 +299,7 @@ class CloneProgressActivity : AppCompatActivity() {
         cloneLabel: String,
         line: String,
     ) {
-        val update = PROGRESS_STEPS.firstOrNull { line.startsWith(it.prefix) }
+        val update = progressSteps.firstOrNull { line.startsWith(it.prefix) }
             ?: ProgressUpdate(line, STEP_PREPARE, 5)
         val overallPercent = if (batchTotal <= 1) {
             update.percent
@@ -669,9 +682,9 @@ class CloneProgressActivity : AppCompatActivity() {
     private fun formatSize(bytes: Long): String {
         val mb = bytes / (1024.0 * 1024.0)
         return if (mb >= 1.0) {
-            String.format(Locale("id"), "%.1f MB", mb)
+            String.format(Locale.getDefault(), "%.1f MB", mb)
         } else {
-            String.format(Locale("id"), "%.0f KB", bytes / 1024.0)
+            String.format(Locale.getDefault(), "%.0f KB", bytes / 1024.0)
         }
     }
 
@@ -707,16 +720,5 @@ class CloneProgressActivity : AppCompatActivity() {
         private const val STATE_COMPAT_NOTES = "state_compat_notes"
         private const val STATE_IDENTITY_NOTES = "state_identity_notes"
         private const val STATE_BATCH_WARNING = "state_batch_warning"
-
-        private val PROGRESS_STEPS = listOf(
-            ProgressUpdate("Menyalin APK asli", 1, 12),
-            ProgressUpdate("Membaca dan menggabungkan APK", 1, 26),
-            ProgressUpdate("Mengganti package name", 2, 42),
-            ProgressUpdate("Mengganti nama aplikasi", 2, 54),
-            ProgressUpdate("Mengganti ikon", 2, 62),
-            ProgressUpdate("Menyesuaikan referensi DEX", 2, 70),
-            ProgressUpdate("Menulis APK baru", 3, 80),
-            ProgressUpdate("Menandatangani APK", 3, 92),
-        )
     }
 }

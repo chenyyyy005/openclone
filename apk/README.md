@@ -1,55 +1,46 @@
-# APK folder
+# APK 下载与发布说明
 
-APK binaries are **not** stored in this repository. Every build is published as a
-GitHub Release, which keeps the Git history small and makes each download
-traceable to a version and a commit.
+本仓库**不直接提交二进制 APK 文件**。所有安装包均通过 GitHub Releases 或 GitHub Actions 构建产物分发，既保持 Git 仓库轻量，也方便核对每个安装包对应的版本与提交记录。
 
-## Download
+## 获取安装包
 
-| What | Where |
+| 获取途径 | 入口 |
 | --- | --- |
-| Latest version | [Releases — latest](https://github.com/Nbill27/openclone/releases/latest) |
-| Older versions | [All releases](https://github.com/Nbill27/openclone/releases) |
-| Just built one yourself | The `OpenClone-apk` artifact of the latest [Actions run](https://github.com/Nbill27/openclone/actions) |
+| 最新正式版 | [Releases — 最新版本](https://github.com/chenyyyy005/openclone/releases/latest) |
+| 历史版本 | [全部 Releases](https://github.com/chenyyyy005/openclone/releases) |
+| 最新 CI 构建 | 最新一次 [Actions 运行记录](https://github.com/chenyyyy005/openclone/actions) 中的 `OpenClone-apk` 产物 |
 
-Each release attaches `OpenClone-<version>-release.apk` and records its size and
-SHA-256 in the release notes.
+每个正式 Release 会附带构建好的 APK 文件。
 
-## How to install
+## 安装方法
 
-1. Download the APK from the Releases page onto your phone.
-2. Open the file from a file manager.
-3. When Android asks, allow **Install unknown apps** for the file manager or
-   browser you are using.
-4. Tap **Install**, then **Open**.
+1. 从 Releases 或 Actions 产物页面将 APK 下载到 Android 手机。
+2. 在文件管理器中点击打开该 APK 文件。
+3. 若系统提示权限限制，请先为当前文件管理器或浏览器开启**安装未知应用**权限。
+4. 点击**安装**，完成后打开即可。
 
-Or through ADB, if the phone is connected and USB debugging is enabled:
+如果手机已开启 USB 调试并连接电脑，也可以通过 ADB 安装：
 
 ```bash
 adb install -r OpenClone-<version>-release.apk
 ```
 
-## Notes
+## 说明
 
-- Releases are signed with a stable release key, so a newer version installs as
-  an update over the previous one without uninstalling.
-- The signing key is **not** in this repository. CI reads it from the
-  `OPENCLONE_KEYSTORE_BASE64`, `OPENCLONE_KEYSTORE_PASSWORD`,
-  `OPENCLONE_KEY_ALIAS`, and `OPENCLONE_KEY_PASSWORD` repository secrets. When
-  those secrets are missing, CI falls back to an unsigned-key debug build.
-- After installing, OpenClone itself needs the **Install unknown apps**
-  permission, because the clones it produces are also installed as APKs.
-- These builds contain no ads, no tracking, and no network access.
+- 使用固定发布密钥签名的正式版可以直接覆盖升级，无需卸载旧版。
+- 签名密钥**不会**保存在仓库中。GitHub Actions 会读取仓库 Secrets 中的 `OPENCLONE_KEYSTORE_BASE64`、`OPENCLONE_KEYSTORE_PASSWORD`、`OPENCLONE_KEY_ALIAS` 和 `OPENCLONE_KEY_PASSWORD`；若未配置这些 Secrets，会自动回退构建可直接安装的 Debug APK。
+- 安装 OpenClone 后，还需为 OpenClone 本身开启**安装未知应用**权限，用于安装生成的分身 APK。
+- 安装包不包含广告、统计追踪或网络访问权限。
 
-## Publishing a new version
+## 发布新版本
 
-1. Bump `appVersionCode` and `appVersionName` in `app/build.gradle.kts`.
-2. Push to `main` and let CI pass.
-3. Tag and push:
+1. 在 `app/build.gradle.kts` 中更新 `appVersionCode` 和 `appVersionName`。
+2. 推送到 `main` 分支并等待 CI 检查通过。
+3. 打标签并推送，自动触发 Release 发布：
 
 ```bash
-git tag v0.4.2
-git push origin v0.4.2
+git tag v0.4.5-zh.1
+git push origin v0.4.5-zh.1
 ```
 
-The `build.yml` workflow builds the APK and attaches it to the release.
+`.github/workflows/build.yml` 会自动构建 APK 并上传到对应的 GitHub Release。

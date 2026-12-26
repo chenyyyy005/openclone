@@ -454,7 +454,7 @@ class ApkInstaller(
                         context.getString(R.string.install_error_blocked)
                     }
                 detail.isNotEmpty() -> detail
-                else -> "kode $status"
+                else -> context.getString(R.string.install_error_code, status)
             }
         }
 

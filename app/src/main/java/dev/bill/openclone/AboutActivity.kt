@@ -65,6 +65,6 @@ class AboutActivity : AppCompatActivity() {
     }
 
     private companion object {
-        const val REPOSITORY_URL = "https://github.com/Nbill27/openclone"
+        const val REPOSITORY_URL = "https://github.com/chenyyyy005/openclone"
     }
 }

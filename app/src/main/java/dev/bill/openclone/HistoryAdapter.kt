@@ -32,8 +32,6 @@ class HistoryAdapter(
 
     class ViewHolder(val binding: ItemHistoryBinding) : RecyclerView.ViewHolder(binding.root)
 
-    private val dateFormat = SimpleDateFormat("d MMM yyyy HH:mm", Locale("id"))
-
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = ItemHistoryBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return ViewHolder(binding)
@@ -52,6 +50,10 @@ class HistoryAdapter(
         holder.binding.historyIcon.contentDescription = record.newLabel
         holder.binding.historyName.text = record.newLabel
         holder.binding.historyMeta.text = if (entry.fileExists) {
+            val dateFormat = SimpleDateFormat(
+                context.getString(R.string.history_date_pattern),
+                Locale.getDefault(),
+            )
             context.getString(
                 R.string.history_meta_format,
                 formatSize(entry.fileSize),
@@ -107,9 +109,9 @@ class HistoryAdapter(
     private fun formatSize(bytes: Long): String {
         val mb = bytes / (1024.0 * 1024.0)
         return if (mb >= 1.0) {
-            String.format(Locale("id"), "%.1f MB", mb)
+            String.format(Locale.getDefault(), "%.1f MB", mb)
         } else {
-            String.format(Locale("id"), "%.0f KB", bytes / 1024.0)
+            String.format(Locale.getDefault(), "%.0f KB", bytes / 1024.0)
         }
     }
 

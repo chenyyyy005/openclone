@@ -113,7 +113,7 @@ class CloneConfigActivity : AppCompatActivity() {
         binding.quickCountContainer.removeAllViews()
         quickCountChips.clear()
         for (preset in QUICK_COUNTS) {
-            val chip = createPillChip("${preset}x")
+            val chip = createPillChip(getString(R.string.quick_count_format, preset))
             chip.setOnClickListener { setCloneCount(preset, syncText = true) }
             binding.quickCountContainer.addView(chip)
             quickCountChips[preset] = chip

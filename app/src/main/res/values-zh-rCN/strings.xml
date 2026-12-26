@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenClone</string>
+    <string name="app_name_initials">OC</string>
+
+    <!-- 品牌与导航 -->
+    <string name="brand_tagline">管理并创建应用分身</string>
+    <string name="nav_apps">应用</string>
+    <string name="nav_history">历史</string>
+    <string name="nav_settings">设置</string>
+    <string name="cd_settings">设置</string>
+    <string name="cd_sort">排序应用</string>
+    <string name="cd_back">返回</string>
+    <string name="cd_app_icon">应用图标</string>
+    <string name="cd_more">更多选项</string>
+    <string name="cd_external_link">打开链接</string>
+
+    <!-- 首页 -->
+    <string name="search_apps_hint">搜索已安装应用…</string>
+    <string name="search_history_hint">搜索分身历史…</string>
+    <string name="search_picker_hint">搜索应用…</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_system">系统</string>
+    <string name="filter_user">用户</string>
+    <string name="filter_success">可用</string>
+    <string name="filter_failed">已缺失</string>
+    <string name="installed_apps_count">已安装应用（%1$d）</string>
+    <string name="clone_action">分身</string>
+    <string name="empty_apps">未找到匹配的应用。</string>
+
+    <!-- 创建分身 -->
+    <string name="title_new_clone">创建分身</string>
+    <string name="config_section">分身配置</string>
+    <string name="label_clone_count">分身数量（最多 20 个）</string>
+    <string name="quick_count_format">%1$d 个</string>
+    <string name="cd_decrease_count">减少分身数量</string>
+    <string name="cd_increase_count">增加分身数量</string>
+    <string name="batch_preview_summary">将自动创建 %1$d 个分身：%2$s 至 %3$s</string>
+    <string name="batch_package_range">%1$s … .clone%2$d</string>
+    <string name="label_app_name">应用名称</string>
+    <string name="label_base_app_name">基础名称</string>
+    <string name="label_package_name">包名（Package Name）</string>
+    <string name="label_app_icon">分身图标</string>
+    <string name="change_icon">从图库选择图标</string>
+    <string name="cd_clear_name">清空名称</string>
+    <string name="cd_reset_package">重置默认包名</string>
+    <string name="advanced_options">高级选项</string>
+    <string name="advanced_version">应用版本</string>
+    <string name="advanced_splits">Split APK</string>
+    <string name="advanced_splits_none">无</string>
+    <string name="advanced_splits_count">%1$d 个文件</string>
+    <string name="advanced_strip_ad_id">移除广告 ID 权限</string>
+    <string name="advanced_strip_ad_id_desc">分身将无法读取设备广告标识符</string>
+    <string name="create_clone">创建分身</string>
+    <string name="create_clone_batch">创建 %1$d 个分身</string>
+    <string name="error_count_invalid">分身数量须在 1 到 %1$d 之间。</string>
+    <string name="error_label_empty">应用名称不能为空。</string>
+    <string name="error_package_invalid">包名格式无效。</string>
+    <string name="error_package_same">分身包名不能与原应用相同。</string>
+    <string name="error_package_installed">该包名已安装，请修改后缀。</string>
+    <string name="error_package_in_history">该包名已在分身历史中被占用，请修改后缀或先删除旧记录。</string>
+    <string name="icon_original_hint">默认保留原应用图标。</string>
+    <string name="error_icon_read">读取图片失败：%1$s</string>
+    <string name="error_icon_empty">读取图片失败：文件为空。</string>
+    <string name="error_app_not_found">未找到该应用。</string>
+    <string name="error_clone_file_missing">分身文件不存在，请重新创建。</string>
+    <string name="error_dex_patch_incomplete">已中止分身：DEX 中有 %1$d 处引用无法安全重写，继续构建可能导致运行异常。请先在设置中关闭兼容模式后再试。</string>
+    <string name="error_engine_invalid_package">包名格式无效：%1$s</string>
+    <string name="error_engine_empty_label">分身名称不能为空</string>
+    <string name="error_engine_read_package">无法从 APK 读取包名</string>
+    <string name="error_engine_source_missing">未找到原版 APK 文件：%1$s</string>
+    <string name="error_engine_sign_empty">签名失败，输出文件为空</string>
+
+    <!-- 创建进度 -->
+    <string name="title_clone_progress">正在创建分身</string>
+    <string name="progress_headline">正在处理…</string>
+    <string name="progress_batch_headline">正在创建第 %1$d / %2$d 个分身</string>
+    <string name="progress_subtitle">正在生成应用分身</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_copy_apk">正在复制原版 APK</string>
+    <string name="progress_merge_apk">正在读取并合并 APK</string>
+    <string name="progress_rename_package">正在修改包名</string>
+    <string name="progress_rename_label">正在修改应用名称</string>
+    <string name="progress_replace_icon">正在替换图标</string>
+    <string name="progress_patch_dex">正在适配 DEX 引用</string>
+    <string name="progress_patch_dex_count">%1$s (%2$d/%3$d)</string>
+    <string name="progress_write_apk">正在生成新 APK</string>
+    <string name="progress_sign_apk">正在签名 APK</string>
+    <string name="step_prepare">准备环境</string>
+    <string name="step_copy">读取并合并文件</string>
+    <string name="step_modify">修改包信息</string>
+    <string name="step_sign">签名 APK</string>
+    <string name="step_finalize">完成构建</string>
+    <string name="clone_failed">创建分身失败：%1$s</string>
+
+    <!-- 完成结果 -->
+    <string name="title_clone_result">创建完成</string>
+    <string name="cd_success">创建成功</string>
+    <string name="success_headline">分身创建成功</string>
+    <string name="success_batch_headline">已成功创建 %1$d 个分身</string>
+    <string name="success_subtitle">分身安装包已生成，可直接安装。</string>
+    <string name="success_batch_subtitle">所有分身均已生成，可依次安装。</string>
+    <string name="clone_limit_title">使用须知</string>
+    <string name="clone_limit_body">依赖应用签名校验的服务（如 Google 登录、Play Integrity 等）在分身中无法正常使用。此类应用仍可安装，但相关登录或校验功能会被拒绝。</string>
+    <string name="install_app">安装应用</string>
+    <string name="install_next_batch">安装下一个（%1$d/%2$d）</string>
+    <string name="batch_all_installed">全部分身已安装</string>
+    <string name="batch_item_install">安装</string>
+    <string name="batch_item_installing">安装中…</string>
+    <string name="batch_item_installed">已安装</string>
+    <string name="staging_install_title">正在准备安装</string>
+    <string name="staging_install_progress">%1$s — 正在写入安装包（%2$d%%）</string>
+    <string name="staging_install_busy">请先完成当前系统安装弹窗。</string>
+    <string name="batch_partial_warning">部分分身创建失败（%1$s），已完成的分身仍可正常安装。</string>
+    <string name="share_apk">分享 APK</string>
+    <string name="view_file">查看文件</string>
+    <string name="create_another">再创建一个分身</string>
+    <string name="no_file_viewer">未找到可打开此文件的应用。</string>
+    <string name="no_share_target">未找到可分享此文件的应用。</string>
+    <string name="install_success">分身安装成功。</string>
+    <string name="install_aborted">已取消安装。</string>
+    <string name="install_unknown_sources_prompt">请先为 OpenClone 开启“安装未知应用”权限。</string>
+    <string name="install_failed">安装失败：%1$s</string>
+    <string name="install_viewer_missing">未找到 APK 安装程序：%1$s</string>
+    <string name="install_read_error">无法读取 APK 文件。</string>
+    <string name="install_error_permission_conflict">与设备上已安装应用存在权限冲突。</string>
+    <string name="install_error_provider_conflict">与设备上已安装应用存在 Provider 冲突。</string>
+    <string name="install_error_conflict">与设备上已安装的应用包或组件冲突。</string>
+    <string name="install_error_invalid_apk">系统安装程序拒绝了该分身 APK 文件。</string>
+    <string name="install_error_incompatible">APK 架构或 SDK 版本与当前设备不兼容。</string>
+    <string name="install_error_blocked">安装被设备安全策略或 Play 保护机制拦截。</string>
+    <string name="install_error_signature">APK 签名与已安装版本不一致，请先卸载旧版本。</string>
+    <string name="install_error_downgrade">APK 版本号低于已安装版本。</string>
+    <string name="install_error_storage">设备存储空间不足，无法安装应用。</string>
+    <string name="install_error_code">错误码 %1$d</string>
+    <string name="install_error_dialog_title">安装失败详情</string>
+    <string name="action_copy_error">复制详情</string>
+    <string name="action_try_anyway">仍尝试安装</string>
+    <string name="error_copied">已复制错误详情。</string>
+    <string name="share_chooser_title">分享分身 APK</string>
+    <string name="compat_title">兼容性提示</string>
+    <string name="note_bullet">• %1$s</string>
+    <string name="compat_shared_user_id">该应用使用了 sharedUserId。为支持与原应用共存，分身已移除该属性，因此不会读取原应用数据。</string>
+    <string name="compat_signature_permission">该应用声明了 signature 级别权限。分身内部权限已适配 OpenClone 签名密钥，但与原开发者其他应用之间的跨应用权限将失效。</string>
+    <string name="compat_extract_native_libs">该应用要求解压原生库文件（.so）。如分身无法加载原生库，请在设置中开启“兼容模式”后重试。</string>
+    <string name="compat_splits_merged">已将 Split APK 合并为单个安装包。合并后保留了完整资源，因此安装包体积会略大。</string>
+    <string name="identity_title">分身标识说明</string>
+    <string name="identity_android_id">由于签名密钥不同，分身的 Android ID 会自动与原应用隔离。</string>
+    <string name="identity_ad_id_stripped">已移除 AD_ID 权限，分身读取到的广告 ID 将归零。</string>
+    <string name="identity_ad_id_kept">广告 ID 与原应用保持一致。</string>
+    <string name="identity_device_profile">设备品牌与型号保持不变，无法按单个应用单独修改。</string>
+    <string name="identity_network">网络环境与 IP 地址保持不变，无法按单个应用单独修改。</string>
+
+    <!-- 分身历史 -->
+    <string name="title_history">分身历史</string>
+    <string name="empty_history">暂无分身记录。</string>
+    <string name="history_missing_file">APK 文件已不存在</string>
+    <string name="history_meta_format">%1$s • %2$s</string>
+    <string name="history_date_pattern">yyyy年M月d日 HH:mm</string>
+    <string name="history_install">安装 APK</string>
+    <string name="history_share">分享 APK</string>
+    <string name="history_delete">删除记录</string>
+    <string name="history_deleted">已删除分身记录。</string>
+
+    <!-- 选择应用 -->
+    <string name="title_picker">选择应用</string>
+
+    <!-- 设置 -->
+    <string name="title_settings">设置</string>
+    <string name="settings_group_general">常规</string>
+    <string name="settings_group_cloning">分身</string>
+    <string name="settings_dark_mode">深色模式</string>
+    <string name="settings_dark_mode_desc">使用深色主题（默认）</string>
+    <string name="settings_storage">存储位置</string>
+    <string name="settings_storage_desc">/storage/emulated/0/OpenClone</string>
+    <string name="settings_compat">兼容模式</string>
+    <string name="settings_compat_desc">同步适配 DEX 中的 Authority、权限、账号引用及原生库配置</string>
+    <string name="settings_auto_sign">自动签名</string>
+    <string name="settings_auto_sign_desc">生成 APK 后自动完成签名</string>
+    <string name="settings_group_info">信息</string>
+    <string name="settings_about">关于 OpenClone</string>
+    <string name="settings_about_desc">v0.4.5 • 版本、开源协议与致谢</string>
+    <string name="settings_dark_only">OpenClone 目前仅提供深色主题。</string>
+    <string name="settings_sign_required">APK 必须经过签名才能正常安装。</string>
+    <string name="settings_storage_body">分身安装包保存在应用私有存储目录中：\n\n%1$s\n\n可通过“分身历史”随时重新安装或分享 APK。</string>
+    <string name="action_close">关闭</string>
+    <string name="action_open">打开</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_continue">继续</string>
+
+    <!-- 设置：签名密钥 -->
+    <string name="settings_group_keystore">签名密钥</string>
+    <string name="settings_keystore_status">当前密钥</string>
+    <string name="settings_keystore_status_none">尚未生成</string>
+    <string name="settings_keystore_status_unreadable">无法读取</string>
+    <string name="settings_keystore_status_desc">点击查看密钥详情</string>
+    <string name="settings_keystore_value_format">%1$s 至 %2$s</string>
+    <string name="settings_keystore_export">导出密钥</string>
+    <string name="settings_keystore_export_desc">保存加密备份为 .p12 文件</string>
+    <string name="settings_keystore_import">导入密钥</string>
+    <string name="settings_keystore_import_desc">从备份文件恢复签名密钥</string>
+    <string name="keystore_password_title_export">设置备份密码</string>
+    <string name="keystore_password_title_import">输入备份密码</string>
+    <string name="keystore_password_hint">密码</string>
+    <string name="keystore_password_helper">至少 6 位字符。没有此密码将无法解密备份文件。</string>
+    <string name="keystore_password_warning">请妥善保管密码与备份文件。如果签名密钥丢失，已安装的分身将无法覆盖更新，只能卸载重装并丢失应用数据。</string>
+    <string name="keystore_export_success">密钥导出成功。</string>
+    <string name="keystore_export_failed">导出失败：%1$s</string>
+    <string name="keystore_import_success">密钥恢复成功。</string>
+    <string name="keystore_import_failed">导入失败：%1$s</string>
+    <string name="keystore_error_short">密码至少需要 6 位字符。</string>
+    <string name="keystore_error_wrong">密码错误，或所选文件不是有效的密钥备份。</string>
+    <string name="keystore_error_nokey">该文件不包含私钥。</string>
+    <string name="keystore_error_unreadable">无法读取签名密钥。请通过“导入密钥”从备份恢复，或清除应用数据以重新生成新密钥（旧分身将无法覆盖更新）。</string>
+    <string name="keystore_error_unknown">读取文件时发生错误。</string>
+    <string name="keystore_import_confirm_title">替换当前密钥？</string>
+    <string name="keystore_import_confirm_body">当前签名密钥将被备份文件中的密钥替换。此前由旧密钥签名的分身将无法覆盖更新，只能卸载后重新安装。</string>
+    <string name="keystore_details_title">密钥详情</string>
+    <string name="keystore_detail_subject">主体</string>
+    <string name="keystore_detail_algorithm">算法</string>
+    <string name="keystore_detail_algorithm_value">%1$s %2$d 位</string>
+    <string name="keystore_detail_valid">有效期至</string>
+    <string name="keystore_date_pattern">yyyy年M月d日</string>
+    <string name="keystore_detail_fingerprint">SHA-256 指纹</string>
+    <string name="keystore_detail_body">%1$s：%2$s\n%3$s：%4$s\n%5$s：%6$s\n\n%7$s：\n%8$s</string>
+    <string name="keystore_no_key_yet">尚未生成签名密钥。首次创建分身时会自动生成。</string>
+
+    <!-- 关于 -->
+    <string name="title_about">关于</string>
+    <string name="version_label">v0.4.5</string>
+    <string name="version_label_format">v%1$s</string>
+    <string name="about_link_unavailable">未找到可打开此链接的应用。</string>
+    <string name="about_description">开源 Android 应用分身工具，\n在本地创建独立安装包。</string>
+    <string name="about_github">访问 GitHub 仓库</string>
+    <string name="about_license">开源协议</string>
+    <string name="about_credits">致谢</string>
+    <string name="about_license_body">GNU 通用公共许可证 v3.0（GPL-3.0）\n\n本中文修改版（chenyyyy005/openclone）基于 GNU GPL v3.0 协议发布，按“原样”提供，不附带任何明示或暗示担保。\n\n上游原始代码基于 OpenClone：\nMIT License — Copyright (c) 2026 Nabil Deja\n原始 MIT 版权与许可声明完整保留于仓库 LICENSE-MIT 文件中。</string>
+    <string name="about_credits_body">原版项目由 Nabil Deja（Nbill27/openclone）开发。\n中文版由 chenyyyy005/openclone 维护并基于 GPL-3.0 协议开源。\n\n感谢 Android 开源社区提供的底层库与工具支持。</string>
+</resources>

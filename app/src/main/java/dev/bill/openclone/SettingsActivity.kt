@@ -43,7 +43,9 @@ class SettingsActivity : AppCompatActivity() {
     /** Password chosen before the SAF export picker returns. */
     private var pendingExportPassword: CharArray? = null
 
-    private val dateFormat = SimpleDateFormat("d MMM yyyy", Locale.US)
+    private val dateFormat by lazy {
+        SimpleDateFormat(getString(R.string.keystore_date_pattern), Locale.getDefault())
+    }
 
     private val createDocument =
         registerForActivityResult(ActivityResultContracts.CreateDocument(MIME_PKCS12)) { uri ->
@@ -172,7 +174,8 @@ class SettingsActivity : AppCompatActivity() {
             val body = getString(
                 R.string.keystore_detail_body,
                 getString(R.string.keystore_detail_subject), info.subject,
-                getString(R.string.keystore_detail_algorithm), "${info.algorithm} ${info.keySize} bit",
+                getString(R.string.keystore_detail_algorithm),
+                getString(R.string.keystore_detail_algorithm_value, info.algorithm, info.keySize),
                 getString(R.string.keystore_detail_valid), dateFormat.format(Date(info.validUntil)),
                 getString(R.string.keystore_detail_fingerprint), info.sha256Fingerprint,
             )

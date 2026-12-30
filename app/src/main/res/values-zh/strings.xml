@@ -210,7 +210,7 @@
     <string name="keystore_detail_body">%1$s：%2$s\n%3$s：%4$s\n%5$s：%6$s\n\n%7$s：\n%8$s</string>
     <string name="keystore_no_key_yet">尚未生成签名密钥。首次创建分身时会自动生成。</string>
     <string name="title_about">关于</string>
-    <string name="version_label">v0.4.5-build2</string>
+    <string name="version_label">v0.4.5-build3</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">未找到可打开此链接的应用。</string>
     <string name="about_description">开源 Android 应用分身工具，\n在本地创建独立安装包。</string>
@@ -219,4 +219,25 @@
     <string name="about_credits">致谢</string>
     <string name="about_license_body">GNU 通用公共许可证 v3.0（GPL-3.0）\n\n本中文修改版（chenyyyy005/openclone）基于 GNU GPL v3.0 协议发布，按“原样”提供，不附带任何明示或暗示担保。\n\n上游原始代码基于 OpenClone：\nMIT License — Copyright (c) 2026 Nabil Deja\n原始 MIT 版权与许可声明完整保留于仓库 LICENSE-MIT 文件中。</string>
     <string name="about_credits_body">原版项目由 Nabil Deja（Nbill27/openclone）开发。\n中文版由 chenyyyy005/openclone 维护并基于 GPL-3.0 协议开源。\n\n感谢 Android 开源社区提供的底层库与工具支持。</string>
+    <string name="advanced_device_spoof">机型伪装</string>
+    <string name="advanced_device_spoof_desc">修改应用层 Build 机型与 WebView UA</string>
+    <string name="advanced_device_spoof_active">已伪装为 %1$s（%2$s）</string>
+    <string name="advanced_device_spoof_batch_random_active">为每个分身分配不同随机机型</string>
+    <string name="spoof_preset_random">随机</string>
+    <string name="spoof_preset_custom">自定义</string>
+    <string name="spoof_batch_random">每个分身随机不同机型</string>
+    <string name="spoof_batch_random_desc">批量创建时为每个分身自动分配不同旗舰机型</string>
+    <string name="spoof_label_brand">品牌 (BRAND)</string>
+    <string name="spoof_label_manufacturer">厂商 (MANUFACTURER)</string>
+    <string name="spoof_label_model">型号 (MODEL)</string>
+    <string name="spoof_label_device">代号 (DEVICE)</string>
+    <string name="spoof_scope_note">仅作用于应用层 Build、默认 HTTP 与 WebView UA，不绕过底层 Native 风控校验。</string>
+    <string name="advanced_spoof_signature">伪装原应用签名</string>
+    <string name="advanced_spoof_signature_desc">向应用层 PackageManager 校验返回原版证书，兼容基础防篡改应用</string>
+    <string name="error_spoof_fields_empty">请至少填写一项机型信息，或直接选择预设机型。</string>
+    <string name="progress_inject_spoof">正在写入机型伪装模块…</string>
+    <string name="identity_device_profile_spoofed">应用层机型已伪装为 %1$s（%2$s），仅影响 Java 层及 WebView 读取。</string>
+    <string name="identity_signature_spoofed">已启用应用层原签名回传，可兼容基础 Java 签名校验。</string>
+    <string name="identity_signature_unavailable">已开启签名伪装，但未能读取到原应用证书，已跳过该项。</string>
+    <string name="history_spoof_badge">伪装：%1$s</string>
 </resources>

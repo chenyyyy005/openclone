@@ -428,6 +428,316 @@
                             android:checked="false"
                             android:contentDescription="@string/advanced_strip_ad_id" />
                     </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@color/border_subtle" />
+
+                    <!-- Device model spoofing (pure-Java Build + http.agent + WebView UA) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/Text.OpenClone.Detail"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/advanced_device_spoof" />
+
+                            <TextView
+                                android:id="@+id/deviceSpoofDesc"
+                                style="@style/Text.OpenClone.Caption"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/advanced_device_spoof_desc" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/deviceSpoofSwitch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="8dp"
+                            android:checked="false"
+                            android:contentDescription="@string/advanced_device_spoof" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/deviceSpoofPanel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:id="@+id/spoofBatchRandomRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="10dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    style="@style/Text.OpenClone.Detail"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/spoof_batch_random" />
+
+                                <TextView
+                                    style="@style/Text.OpenClone.Caption"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="@string/spoof_batch_random_desc" />
+                            </LinearLayout>
+
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/spoofBatchRandomSwitch"
+                                android:layout_width="wrap_content"
+                                android:layout_height="48dp"
+                                android:layout_marginStart="8dp"
+                                android:checked="false"
+                                android:contentDescription="@string/spoof_batch_random" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/spoofFieldsContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <HorizontalScrollView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="10dp"
+                                android:scrollbars="none">
+
+                                <LinearLayout
+                                    android:id="@+id/spoofPresetContainer"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal" />
+                            </HorizontalScrollView>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:baselineAligned="false"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="6dp"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/Text.OpenClone.Caption"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/spoof_label_brand" />
+
+                                    <EditText
+                                        android:id="@+id/spoofBrandInput"
+                                        style="@style/Text.OpenClone.Body"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="48dp"
+                                        android:layout_marginTop="4dp"
+                                        android:background="@drawable/bg_input"
+                                        android:hint="Xiaomi"
+                                        android:importantForAutofill="no"
+                                        android:inputType="text"
+                                        android:maxLines="1"
+                                        android:paddingStart="12dp"
+                                        android:paddingEnd="12dp"
+                                        android:singleLine="true"
+                                        android:textColor="@color/accent_white"
+                                        android:textColorHint="@color/text_muted"
+                                        android:textSize="13sp"
+                                        tools:ignore="Autofill,HardcodedText,LabelFor" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/Text.OpenClone.Caption"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/spoof_label_manufacturer" />
+
+                                    <EditText
+                                        android:id="@+id/spoofManufacturerInput"
+                                        style="@style/Text.OpenClone.Body"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="48dp"
+                                        android:layout_marginTop="4dp"
+                                        android:background="@drawable/bg_input"
+                                        android:hint="Xiaomi"
+                                        android:importantForAutofill="no"
+                                        android:inputType="text"
+                                        android:maxLines="1"
+                                        android:paddingStart="12dp"
+                                        android:paddingEnd="12dp"
+                                        android:singleLine="true"
+                                        android:textColor="@color/accent_white"
+                                        android:textColorHint="@color/text_muted"
+                                        android:textSize="13sp"
+                                        tools:ignore="Autofill,HardcodedText,LabelFor" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:baselineAligned="false"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="6dp"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/Text.OpenClone.Caption"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/spoof_label_model" />
+
+                                    <EditText
+                                        android:id="@+id/spoofModelInput"
+                                        style="@style/Text.OpenClone.Body"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="48dp"
+                                        android:layout_marginTop="4dp"
+                                        android:background="@drawable/bg_input"
+                                        android:hint="25010PN30C"
+                                        android:importantForAutofill="no"
+                                        android:inputType="text"
+                                        android:maxLines="1"
+                                        android:paddingStart="12dp"
+                                        android:paddingEnd="12dp"
+                                        android:singleLine="true"
+                                        android:textColor="@color/accent_white"
+                                        android:textColorHint="@color/text_muted"
+                                        android:textSize="13sp"
+                                        tools:ignore="Autofill,HardcodedText,LabelFor" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/Text.OpenClone.Caption"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/spoof_label_device" />
+
+                                    <EditText
+                                        android:id="@+id/spoofDeviceInput"
+                                        style="@style/Text.OpenClone.Body"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="48dp"
+                                        android:layout_marginTop="4dp"
+                                        android:background="@drawable/bg_input"
+                                        android:hint="xuanyuan"
+                                        android:importantForAutofill="no"
+                                        android:inputType="text"
+                                        android:maxLines="1"
+                                        android:paddingStart="12dp"
+                                        android:paddingEnd="12dp"
+                                        android:singleLine="true"
+                                        android:textColor="@color/accent_white"
+                                        android:textColorHint="@color/text_muted"
+                                        android:textSize="13sp"
+                                        tools:ignore="Autofill,HardcodedText,LabelFor" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            style="@style/Text.OpenClone.Caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/spoof_scope_note"
+                            android:textColor="@color/text_muted" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@color/border_subtle" />
+
+                    <!-- Safe L2 Java-layer original signing certificate spoof -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/Text.OpenClone.Detail"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/advanced_spoof_signature" />
+
+                            <TextView
+                                style="@style/Text.OpenClone.Caption"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/advanced_spoof_signature_desc" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/spoofSignatureSwitch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="8dp"
+                            android:checked="false"
+                            android:contentDescription="@string/advanced_spoof_signature" />
+                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

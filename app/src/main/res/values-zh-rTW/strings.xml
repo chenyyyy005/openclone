@@ -210,7 +210,7 @@
     <string name="keystore_detail_body">%1$s：%2$s\n%3$s：%4$s\n%5$s：%6$s\n\n%7$s：\n%8$s</string>
     <string name="keystore_no_key_yet">尚未產生簽署金鑰。首次建立分身時會自動產生。</string>
     <string name="title_about">關於</string>
-    <string name="version_label">v0.4.5-build2</string>
+    <string name="version_label">v0.4.5-build3</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">找不到可開啟此連結的應用程式。</string>
     <string name="about_description">開源 Android 應用程式分身工具，\n在本機建立獨立安裝包。</string>
@@ -219,4 +219,25 @@
     <string name="about_credits">致謝</string>
     <string name="about_license_body">GNU 通用公共授權條款 v3.0（GPL-3.0）\n\n本多語修改版（chenyyyy005/openclone）依 GNU GPL v3.0 授權釋出，依「現狀」提供，不附帶任何明示或暗示擔保。\n\n上游原始專案 OpenClone：\nMIT License — Copyright © 2026 Nabil Deja\n原始 MIT 版權與授權聲明完整保留於 LICENSE-MIT 檔案中。</string>
     <string name="about_credits_body">原版專案由 Nabil Deja（Nbill27/openclone）開發。\n多語版由 chenyyyy005/openclone 維護並依 GPL-3.0 授權開源。\n\n感謝 Android 開源社群提供底層函式庫與工具支援。</string>
+    <string name="advanced_device_spoof">機型偽裝</string>
+    <string name="advanced_device_spoof_desc">修改應用層 Build 機型與 WebView UA</string>
+    <string name="advanced_device_spoof_active">已偽裝為 %1$s（%2$s）</string>
+    <string name="advanced_device_spoof_batch_random_active">為每個分身分配不同隨機機型</string>
+    <string name="spoof_preset_random">隨機</string>
+    <string name="spoof_preset_custom">自訂</string>
+    <string name="spoof_batch_random">每個分身隨機不同機型</string>
+    <string name="spoof_batch_random_desc">批次建立時為每個分身自動分配不同旗艦機型</string>
+    <string name="spoof_label_brand">品牌 (BRAND)</string>
+    <string name="spoof_label_manufacturer">製造商 (MANUFACTURER)</string>
+    <string name="spoof_label_model">型號 (MODEL)</string>
+    <string name="spoof_label_device">代號 (DEVICE)</string>
+    <string name="spoof_scope_note">僅作用於應用層 Build、預設 HTTP 與 WebView UA，無法繞過底層 Native 風控驗證。</string>
+    <string name="advanced_spoof_signature">偽裝原應用程式簽章</string>
+    <string name="advanced_spoof_signature_desc">向應用層 PackageManager 驗證回傳原版憑證，相容基礎簽章檢查</string>
+    <string name="error_spoof_fields_empty">請至少填寫一項機型欄位，或直接選擇預設機型。</string>
+    <string name="progress_inject_spoof">正在寫入機型偽裝模組…</string>
+    <string name="identity_device_profile_spoofed">應用層機型已偽裝為 %1$s（%2$s），僅影響 Java 層與 WebView 讀取。</string>
+    <string name="identity_signature_spoofed">已啟用應用層原簽章回傳，可相容基礎 Java 簽章檢查。</string>
+    <string name="identity_signature_unavailable">已開啟簽章偽裝，但無法讀取原應用程式憑證，已略過此項。</string>
+    <string name="history_spoof_badge">偽裝：%1$s</string>
 </resources>

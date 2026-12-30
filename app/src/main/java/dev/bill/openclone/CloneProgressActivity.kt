@@ -52,8 +52,9 @@ class CloneProgressActivity : AppLanguage.Activity() {
             ProgressUpdate(getString(R.string.progress_rename_package), 2, 42),
             ProgressUpdate(getString(R.string.progress_rename_label), 2, 54),
             ProgressUpdate(getString(R.string.progress_replace_icon), 2, 62),
-            ProgressUpdate(getString(R.string.progress_patch_dex), 2, 70),
-            ProgressUpdate(getString(R.string.progress_write_apk), 3, 80),
+            ProgressUpdate(getString(R.string.progress_patch_dex), 2, 68),
+            ProgressUpdate(getString(R.string.progress_inject_spoof), 2, 74),
+            ProgressUpdate(getString(R.string.progress_write_apk), 3, 82),
             ProgressUpdate(getString(R.string.progress_sign_apk), 3, 92),
         )
     }
@@ -128,6 +129,7 @@ class CloneProgressActivity : AppLanguage.Activity() {
         outState.putBoolean(STATE_HAD_SPLITS, first.hadSplits)
         outState.putStringArrayList(STATE_COMPAT_NOTES, ArrayList(first.compatNotes))
         outState.putStringArrayList(STATE_IDENTITY_NOTES, ArrayList(first.identityNotes))
+        outState.putStringArrayList(STATE_SPOOF_LABELS, ArrayList(results.map { it.spoofLabel.orEmpty() }))
         outState.putString(STATE_BATCH_WARNING, batchWarning)
     }
 
@@ -140,6 +142,7 @@ class CloneProgressActivity : AppLanguage.Activity() {
         val hadSplits = state.getBoolean(STATE_HAD_SPLITS)
         val compat = state.getStringArrayList(STATE_COMPAT_NOTES).orEmpty()
         val identity = state.getStringArrayList(STATE_IDENTITY_NOTES).orEmpty()
+        val spoofLabels = state.getStringArrayList(STATE_SPOOF_LABELS).orEmpty()
         if (pkgs.isEmpty() || pkgs.size != labels.size || pkgs.size != files.size) {
             return emptyList()
         }
@@ -153,6 +156,7 @@ class CloneProgressActivity : AppLanguage.Activity() {
                 hadSplits = hadSplits,
                 compatNotes = compat,
                 identityNotes = identity,
+                spoofLabel = spoofLabels.getOrNull(idx)?.takeIf { it.isNotBlank() },
             )
         }
     }
@@ -200,6 +204,11 @@ class CloneProgressActivity : AppLanguage.Activity() {
         val originalLabel = intent.getStringExtra(EXTRA_ORIGINAL_LABEL).orEmpty()
         val iconPath = intent.getStringExtra(EXTRA_ICON_PATH)
         val stripAdId = intent.getBooleanExtra(EXTRA_STRIP_AD_ID, false)
+        val singleSpoofProfile = DeviceSpoofProfile.fromJson(
+            intent.getStringExtra(EXTRA_DEVICE_SPOOF_JSON),
+        )
+        val batchRandomSpoof = intent.getBooleanExtra(EXTRA_DEVICE_SPOOF_BATCH_RANDOM, false)
+        val spoofSignature = intent.getBooleanExtra(EXTRA_SPOOF_SIGNATURE, false)
         val compatMode = SettingsActivity.isCompatModeEnabled(this)
 
         lifecycleScope.launch {
@@ -218,6 +227,11 @@ class CloneProgressActivity : AppLanguage.Activity() {
                 }
 
                 val total = batchPackages.size
+                val batchSpoofProfiles = if (batchRandomSpoof && total > 1) {
+                    DeviceSpoofPresets.pickBatchProfiles(total)
+                } else {
+                    emptyList()
+                }
                 val engine = CloneEngine(this@CloneProgressActivity)
                 val store = CloneStore(this@CloneProgressActivity)
                 var partialError: String? = null
@@ -225,6 +239,11 @@ class CloneProgressActivity : AppLanguage.Activity() {
                 for (idx in 0 until total) {
                     val targetPkg = batchPackages[idx]
                     val targetLabel = batchLabels[idx]
+                    val targetSpoof = if (batchSpoofProfiles.isNotEmpty()) {
+                        batchSpoofProfiles[idx]
+                    } else {
+                        singleSpoofProfile
+                    }
 
                     try {
                         val config = CloneConfig(
@@ -235,6 +254,8 @@ class CloneProgressActivity : AppLanguage.Activity() {
                             iconBytes = rawCustomBytes,
                             stripAdId = stripAdId,
                             compatMode = compatMode,
+                            deviceSpoof = targetSpoof,
+                            spoofSignature = spoofSignature,
                         )
 
                         val cloned = withContext(Dispatchers.Default) {
@@ -258,6 +279,7 @@ class CloneProgressActivity : AppLanguage.Activity() {
                                     newLabel = cloned.newLabel,
                                     fileName = cloned.outputFileName,
                                     createdAt = System.currentTimeMillis(),
+                                    spoofLabel = cloned.spoofLabel,
                                 ),
                             )
                         }
@@ -705,6 +727,9 @@ class CloneProgressActivity : AppLanguage.Activity() {
         const val EXTRA_BATCH_LABELS = "batch_labels"
         const val EXTRA_ICON_PATH = "icon_path"
         const val EXTRA_STRIP_AD_ID = "strip_ad_id"
+        const val EXTRA_DEVICE_SPOOF_JSON = "device_spoof_json"
+        const val EXTRA_DEVICE_SPOOF_BATCH_RANDOM = "device_spoof_batch_random"
+        const val EXTRA_SPOOF_SIGNATURE = "spoof_signature"
 
         private const val STEP_PREPARE = 0
         private const val STEP_FINALIZE = 4
@@ -718,6 +743,7 @@ class CloneProgressActivity : AppLanguage.Activity() {
         private const val STATE_HAD_SPLITS = "state_had_splits"
         private const val STATE_COMPAT_NOTES = "state_compat_notes"
         private const val STATE_IDENTITY_NOTES = "state_identity_notes"
+        private const val STATE_SPOOF_LABELS = "state_spoof_labels"
         private const val STATE_BATCH_WARNING = "state_batch_warning"
     }
 }

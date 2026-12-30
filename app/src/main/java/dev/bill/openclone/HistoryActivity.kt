@@ -186,7 +186,7 @@ class HistoryActivity : AppLanguage.Activity() {
     }
 
     private val HistoryEntry.searchKey: String
-        get() = "${record.newLabel} ${record.originalPackage} ${record.newPackage}".lowercase()
+        get() = "${record.newLabel} ${record.originalPackage} ${record.newPackage} ${record.spoofLabel.orEmpty()}".lowercase()
 
     private enum class HistoryFilter(val success: Boolean?) {
         ALL(null),

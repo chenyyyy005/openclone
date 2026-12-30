@@ -210,7 +210,7 @@
     <string name="keystore_detail_body">%1$s: %2$s\n%3$s: %4$s\n%5$s: %6$s\n\n%7$s:\n%8$s</string>
     <string name="keystore_no_key_yet">서명 키가 아직 없습니다. 첫 복제 시 자동으로 생성됩니다.</string>
     <string name="title_about">정보</string>
-    <string name="version_label">v0.4.5-build2</string>
+    <string name="version_label">v0.4.5-build3</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">이 링크를 열 수 있는 앱이 없습니다.</string>
     <string name="about_description">기기에서 직접 독립된 Android 앱\n복제본을 만드는 오픈소스 도구.</string>
@@ -219,4 +219,25 @@
     <string name="about_credits">크레딧</string>
     <string name="about_license_body">GNU General Public License v3.0 (GPL-3.0)\n\n이 다국어 포크(chenyyyy005/openclone)는 GNU GPL v3.0 라이선스로 배포되며 어떠한 보증도 없이 \"있는 그대로\" 제공됩니다.\n\n원본 OpenClone 프로젝트:\nMIT License — Copyright © 2026 Nabil Deja\n원본 MIT 저작권 및 라이선스 고지는 LICENSE-MIT 파일에 보존됩니다.</string>
     <string name="about_credits_body">원본 개발자: Nabil Deja (Nbill27/openclone).\n다국어 버전은 chenyyyy005/openclone에서 GPL-3.0으로 유지 관리됩니다.\n\n기반 라이브러리와 도구를 제공해 준 Android 오픈소스 커뮤니티에 감사드립니다.</string>
+    <string name="advanced_device_spoof">기기 모델 위장</string>
+    <string name="advanced_device_spoof_desc">앱 계층의 Build 정보와 WebView UA를 변경합니다</string>
+    <string name="advanced_device_spoof_active">%1$s(%2$s) 모델로 위장</string>
+    <string name="advanced_device_spoof_batch_random_active">클론마다 서로 다른 무작위 기기 할당</string>
+    <string name="spoof_preset_random">무작위</string>
+    <string name="spoof_preset_custom">직접 입력</string>
+    <string name="spoof_batch_random">클론마다 다른 무작위 기기</string>
+    <string name="spoof_batch_random_desc">일괄 생성 시 각 클론에 서로 다른 플래그십 기기를 배정합니다</string>
+    <string name="spoof_label_brand">브랜드 (BRAND)</string>
+    <string name="spoof_label_manufacturer">제조사</string>
+    <string name="spoof_label_model">모델 (MODEL)</string>
+    <string name="spoof_label_device">기기 코드 (DEVICE)</string>
+    <string name="spoof_scope_note">Java 계층 Build, 기본 HTTP UA, WebView UA에만 적용되며 네이티브 무결성 검사는 우회하지 않습니다.</string>
+    <string name="advanced_spoof_signature">원본 서명 위장</string>
+    <string name="advanced_spoof_signature_desc">Java 계층 PackageManager 확인 시 원본 앱 인증서를 반환합니다</string>
+    <string name="error_spoof_fields_empty">기기 정보를 하나 이상 입력하거나 프리셋을 선택하세요.</string>
+    <string name="progress_inject_spoof">기기 위장 모듈 주입 중…</string>
+    <string name="identity_device_profile_spoofed">앱 계층 기기 정보가 %1$s(%2$s)(으)로 위장되었습니다(Java 및 WebView).</string>
+    <string name="identity_signature_spoofed">기본 PackageManager 확인용 Java 계층 원본 서명 위장이 활성화되었습니다.</string>
+    <string name="identity_signature_unavailable">서명 위장이 켜져 있으나 원본 인증서를 읽지 못해 건너뛰었습니다.</string>
+    <string name="history_spoof_badge">위장: %1$s</string>
 </resources>

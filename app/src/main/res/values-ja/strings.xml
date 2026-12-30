@@ -210,7 +210,7 @@
     <string name="keystore_detail_body">%1$s：%2$s\n%3$s：%4$s\n%5$s：%6$s\n\n%7$s：\n%8$s</string>
     <string name="keystore_no_key_yet">署名キーはまだありません。最初のクローン作成時に自動生成されます。</string>
     <string name="title_about">アプリについて</string>
-    <string name="version_label">v0.4.5-build2</string>
+    <string name="version_label">v0.4.5-build3</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">このリンクを開けるアプリがありません。</string>
     <string name="about_description">Android アプリの独立したコピーを\n端末内で作成するオープンソースツール。</string>
@@ -219,4 +219,25 @@
     <string name="about_credits">クレジット</string>
     <string name="about_license_body">GNU General Public License v3.0 (GPL-3.0)\n\nこの多言語フォーク（chenyyyy005/openclone）は GNU GPL v3.0 の下で提供され、無保証（「現状のまま」）で配布されます。\n\nオリジナル OpenClone：\nMIT License — Copyright © 2026 Nabil Deja\n元の MIT 著作権・ライセンス表示は LICENSE-MIT に保持されています。</string>
     <string name="about_credits_body">オリジナル開発者：Nabil Deja（Nbill27/openclone）。\n多言語版は chenyyyy005/openclone で GPL-3.0 として保守されています。\n\n基盤ライブラリとツールを提供する Android オープンソースコミュニティに感謝します。</string>
+    <string name="advanced_device_spoof">機種偽装</string>
+    <string name="advanced_device_spoof_desc">アプリ層の Build 情報と WebView UA を変更します</string>
+    <string name="advanced_device_spoof_active">%1$s（%2$s）として偽装</string>
+    <string name="advanced_device_spoof_batch_random_active">各クローンに異なるランダム機種を割り当て</string>
+    <string name="spoof_preset_random">ランダム</string>
+    <string name="spoof_preset_custom">カスタム</string>
+    <string name="spoof_batch_random">クローンごとに異なる機種を割り当て</string>
+    <string name="spoof_batch_random_desc">一括作成時に各クローンへ異なる機種プロファイルを設定します</string>
+    <string name="spoof_label_brand">ブランド (BRAND)</string>
+    <string name="spoof_label_manufacturer">メーカー</string>
+    <string name="spoof_label_model">モデル (MODEL)</string>
+    <string name="spoof_label_device">デバイス (DEVICE)</string>
+    <string name="spoof_scope_note">Java 層の Build、標準 HTTP UA、WebView UA のみ対象です。ネイティブ検証は回避できません。</string>
+    <string name="advanced_spoof_signature">元の署名を偽装</string>
+    <string name="advanced_spoof_signature_desc">Java 層の PackageManager 検証に元の証明書を返します</string>
+    <string name="error_spoof_fields_empty">機種情報を1つ以上入力するか、プリセットを選択してください。</string>
+    <string name="progress_inject_spoof">機種偽装モジュールを組み込み中…</string>
+    <string name="identity_device_profile_spoofed">アプリ層の機種情報を %1$s（%2$s）に偽装しました（Java と WebView に適用）。</string>
+    <string name="identity_signature_spoofed">基本チェック向けに Java 層の元署名偽装を有効にしました。</string>
+    <string name="identity_signature_unavailable">署名偽装が有効ですが、元の証明書を読み取れなかったためスキップしました。</string>
+    <string name="history_spoof_badge">偽装：%1$s</string>
 </resources>

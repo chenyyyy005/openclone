@@ -65,6 +65,14 @@ class HistoryAdapter(
         }
         holder.binding.historyStatus.visibility =
             if (entry.fileExists) View.VISIBLE else View.GONE
+        val spoofLabel = record.spoofLabel
+        if (!spoofLabel.isNullOrBlank()) {
+            holder.binding.historySpoofBadge.text =
+                context.getString(R.string.history_spoof_badge, spoofLabel)
+            holder.binding.historySpoofBadge.visibility = View.VISIBLE
+        } else {
+            holder.binding.historySpoofBadge.visibility = View.GONE
+        }
 
         holder.binding.root.setOnClickListener { onInstall(entry) }
         holder.binding.historyMenu.setOnClickListener { anchor ->
@@ -118,7 +126,7 @@ class HistoryAdapter(
 
     private val HistoryEntry.contentKey: String
         get() = "${record.newLabel}|${record.fileName}|${record.createdAt}|" +
-            "$fileExists|$fileSize"
+            "${record.spoofLabel.orEmpty()}|$fileExists|$fileSize"
 
     private companion object {
         const val ICON_DP = 48

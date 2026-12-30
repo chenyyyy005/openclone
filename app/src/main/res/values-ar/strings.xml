@@ -210,7 +210,7 @@
     <string name="keystore_detail_body">%1$s: %2$s\n%3$s: %4$s\n%5$s: %6$s\n\n%7$s:\n%8$s</string>
     <string name="keystore_no_key_yet">لا يوجد مفتاح بعد. يُنشأ تلقائيًا عند أول عملية نسخ.</string>
     <string name="title_about">حول</string>
-    <string name="version_label">v0.4.5-build2</string>
+    <string name="version_label">v0.4.5-build3</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">لا يوجد تطبيق لفتح هذا الرابط.</string>
     <string name="about_description">أداة مفتوحة المصدر لإنشاء نسخ مستقلة\nمن تطبيقات Android محليًا.</string>
@@ -219,4 +219,25 @@
     <string name="about_credits">الشكر والتقدير</string>
     <string name="about_license_body">GNU General Public License v3.0 (GPL-3.0)\n\nيُوزّع هذا الفرع متعدد اللغات (chenyyyy005/openclone) بموجب GNU GPL v3.0 \"كما هو\" دون أي ضمانات.\n\nالمشروع الأصلي OpenClone:\nMIT License — Copyright © 2026 Nabil Deja\nيُحفظ إشعار MIT الأصلي في ملف LICENSE-MIT.</string>
     <string name="about_credits_body">التطبيق الأصلي من تطوير Nabil Deja (Nbill27/openclone).\nتُدار النسخة متعددة اللغات في chenyyyy005/openclone بموجب GPL-3.0.\n\nشكرًا لمجتمع Android مفتوح المصدر على المكتبات والأدوات.</string>
+    <string name="advanced_device_spoof">تزييف طراز الجهاز</string>
+    <string name="advanced_device_spoof_desc">تعديل حقول Build ووكيل WebView على مستوى التطبيق</string>
+    <string name="advanced_device_spoof_active">تزييف باسم %1$s (%2$s)</string>
+    <string name="advanced_device_spoof_batch_random_active">تعيين جهاز عشوائي مختلف لكل نسخة</string>
+    <string name="spoof_preset_random">عشوائي</string>
+    <string name="spoof_preset_custom">مخصص</string>
+    <string name="spoof_batch_random">جهاز عشوائي مختلف لكل نسخة</string>
+    <string name="spoof_batch_random_desc">تخصيص ملف تعريف مختلف لكل نسخة في هذه الدفعة</string>
+    <string name="spoof_label_brand">العلامة (BRAND)</string>
+    <string name="spoof_label_manufacturer">الشركة المصنعة</string>
+    <string name="spoof_label_model">الطراز (MODEL)</string>
+    <string name="spoof_label_device">الرمز (DEVICE)</string>
+    <string name="spoof_scope_note">ينطبق على حقول Build في Java ووكيل HTTP وWebView فقط ولا يتجاوز فحوصات Native.</string>
+    <string name="advanced_spoof_signature">تزييف التوقيع الأصلي</string>
+    <string name="advanced_spoof_signature_desc">إرجاع شهادة التطبيق الأصلي لفحوصات PackageManager في طبقة Java</string>
+    <string name="error_spoof_fields_empty">أدخل حقلاً واحداً للجهاز على الأقل أو اختر إعداداً مسبقاً.</string>
+    <string name="progress_inject_spoof">جارٍ حقن وحدة تزييف الجهاز…</string>
+    <string name="identity_device_profile_spoofed">تم تزييف بيانات الجهاز لطبقة Java وWebView كـ %1$s (%2$s).</string>
+    <string name="identity_signature_spoofed">تم تفعيل تزييف التوقيع الأصلي في طبقة Java للفحوصات الأساسية.</string>
+    <string name="identity_signature_unavailable">تم طلب تزييف التوقيع لكن تعذر قراءة الشهادة الأصلية.</string>
+    <string name="history_spoof_badge">مزيّف: %1$s</string>
 </resources>

@@ -50,6 +50,19 @@
             android:ellipsize="end"
             android:maxLines="1"
             tools:text="12,6 MB • 24 Nov 2026 15:28" />
+
+        <TextView
+            android:id="@+id/historySpoofBadge"
+            style="@style/Text.OpenClone.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/text_secondary"
+            android:visibility="gone"
+            tools:text="Spoofed: Xiaomi 15 Ultra"
+            tools:visibility="visible" />
     </LinearLayout>
 
     <FrameLayout

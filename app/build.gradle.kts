@@ -6,9 +6,9 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-val appVersionCode = 11
+val appVersionCode = 12
 val upstreamVersion = "0.4.5"
-val buildNumber = 2
+val buildNumber = 3
 val appVersionName = "$upstreamVersion-build$buildNumber"
 val isReleaseTag = System.getenv("GITHUB_REF_TYPE") == "tag"
 val testBuildTag = if (isReleaseTag) {
@@ -100,6 +100,15 @@ android {
         viewBinding = true
     }
 
+    sourceSets {
+        getByName("main") {
+            assets.srcDir(layout.buildDirectory.dir("generated/spoof_stub_assets"))
+        }
+        getByName("test") {
+            java.srcDir("src/spoofStub/java")
+        }
+    }
+
     // Print full assertion messages in CI logs; the default only shows the
     // exception type and file:line, which hides which command or input failed.
     testOptions {
@@ -142,6 +151,73 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.13")
+}
+
+// Compile the pure-Java spoof stub into a standalone DEX 035 bundled under
+// assets/spoof_stub.dex. Keeping it outside the main Java sourceSet avoids
+// polluting OpenClone's own classes.dex while keeping full GPL-3.0 source
+// reproducibility across Windows and Linux CI builds.
+val spoofStubSrcDir = layout.projectDirectory.dir("src/spoofStub/java")
+val spoofStubClassesDir = layout.buildDirectory.dir("intermediates/spoof_stub/classes")
+val spoofStubAssetsDir = layout.buildDirectory.dir("generated/spoof_stub_assets")
+
+val compileSpoofStubClasses by tasks.registering(JavaCompile::class) {
+    source = fileTree(spoofStubSrcDir) { include("**/*.java") }
+    destinationDirectory.set(spoofStubClassesDir)
+    sourceCompatibility = "1.8"
+    targetCompatibility = "1.8"
+    options.encoding = "UTF-8"
+    classpath = files(provider {
+        File(android.sdkDirectory, "platforms/android-${android.compileSdk}/android.jar")
+    })
+}
+
+val buildSpoofStubDex by tasks.registering(JavaExec::class) {
+    dependsOn(compileSpoofStubClasses)
+    inputs.dir(spoofStubClassesDir)
+    outputs.file(spoofStubAssetsDir.map { it.file("spoof_stub.dex") })
+    mainClass.set("com.android.tools.r8.D8")
+    classpath(files(provider {
+        File(android.sdkDirectory, "build-tools/${android.buildToolsVersion}/lib/d8.jar")
+    }))
+    doFirst {
+        val outDir = spoofStubAssetsDir.get().asFile
+        outDir.mkdirs()
+        val classFiles = spoofStubClassesDir.get().asFile
+            .walkTopDown()
+            .filter { it.isFile && it.extension == "class" }
+            .map { it.absolutePath }
+            .sorted()
+            .toList()
+        require(classFiles.isNotEmpty()) { "No spoof stub .class files compiled" }
+        val androidJar = File(
+            android.sdkDirectory,
+            "platforms/android-${android.compileSdk}/android.jar",
+        )
+        args = listOf(
+            "--min-api", "21",
+            "--lib", androidJar.absolutePath,
+            "--output", outDir.absolutePath,
+        ) + classFiles
+    }
+    doLast {
+        val outDir = spoofStubAssetsDir.get().asFile
+        val dex = File(outDir, "classes.dex")
+        val target = File(outDir, "spoof_stub.dex")
+        require(dex.isFile) { "d8 did not produce classes.dex in $outDir" }
+        if (target.exists()) target.delete()
+        check(dex.renameTo(target)) { "Failed to rename $dex to $target" }
+    }
+}
+
+tasks.configureEach {
+    if (name == "preBuild" ||
+        (name.startsWith("merge") && name.endsWith("Assets")) ||
+        (name.startsWith("generate") && name.endsWith("Assets")) ||
+        name.contains("Lint")
+    ) {
+        dependsOn(buildSpoofStubDex)
+    }
 }
 
 val debugApkDir = layout.buildDirectory.dir("outputs/apk/debug")

@@ -210,7 +210,7 @@
     <string name="keystore_detail_body">%1$s: %2$s\n%3$s: %4$s\n%5$s: %6$s\n\n%7$s:\n%8$s</string>
     <string name="keystore_no_key_yet">Belum ada kunci. Kunci dibuat otomatis saat clone pertama.</string>
     <string name="title_about">Tentang</string>
-    <string name="version_label">v0.4.5-build2</string>
+    <string name="version_label">v0.4.5-build3</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">Tidak ada aplikasi untuk membuka tautan ini.</string>
     <string name="about_description">Aplikasi open-source untuk membuat\nsalinan aplikasi Android.</string>
@@ -219,4 +219,25 @@
     <string name="about_credits">Kredit</string>
     <string name="about_license_body">GNU General Public License v3.0 (GPL-3.0)\n\nVersi modifikasi ini (chenyyyy005/openclone) didistribusikan di bawah lisensi GNU GPL v3.0 tanpa jaminan apa pun.\n\nKode sumber asli berbasis OpenClone:\nMIT License — Copyright (c) 2026 Nabil Deja\nPemberitahuan hak cipta dan izin MIT asli dipertahankan di file LICENSE-MIT.</string>
     <string name="about_credits_body">Aplikasi asli dibuat oleh Nabil Deja (Nbill27/openclone).\nLokalisasi bahasa Mandarin dikelola di chenyyyy005/openclone.\n\nTerima kasih kepada komunitas open source Android atas pustaka dan alat yang membuat proyek ini mungkin.</string>
+    <string name="advanced_device_spoof">Samarkan model perangkat</string>
+    <string name="advanced_device_spoof_desc">Ubah info Build dan WebView UA di lapisan aplikasi</string>
+    <string name="advanced_device_spoof_active">Disamarkan sebagai %1$s (%2$s)</string>
+    <string name="advanced_device_spoof_batch_random_active">Perangkat acak berbeda untuk setiap salinan</string>
+    <string name="spoof_preset_random">Acak</string>
+    <string name="spoof_preset_custom">Kustom</string>
+    <string name="spoof_batch_random">Perangkat acak berbeda per salinan</string>
+    <string name="spoof_batch_random_desc">Berikan profil flagship berbeda untuk setiap salinan dalam batch ini</string>
+    <string name="spoof_label_brand">Merek (BRAND)</string>
+    <string name="spoof_label_manufacturer">Pabrikan</string>
+    <string name="spoof_label_model">Model (MODEL)</string>
+    <string name="spoof_label_device">Perangkat (DEVICE)</string>
+    <string name="spoof_scope_note">Hanya berlaku untuk Build lapisan Java, HTTP UA bawaan, dan WebView UA; tidak melewati pemeriksaan Native.</string>
+    <string name="advanced_spoof_signature">Samarkan tanda tangan asli</string>
+    <string name="advanced_spoof_signature_desc">Kembalikan sertifikat asli ke pemeriksaan PackageManager lapisan Java</string>
+    <string name="error_spoof_fields_empty">Isi minimal satu kolom perangkat atau pilih preset.</string>
+    <string name="progress_inject_spoof">Menyisipkan modul penyamaran perangkat…</string>
+    <string name="identity_device_profile_spoofed">Info perangkat lapisan aplikasi disamarkan sebagai %1$s (%2$s) untuk Java dan WebView.</string>
+    <string name="identity_signature_spoofed">Penyamaran tanda tangan asli lapisan Java diaktifkan untuk pemeriksaan dasar.</string>
+    <string name="identity_signature_unavailable">Penyamaran tanda tangan diminta, tetapi sertifikat asli tidak dapat dibaca.</string>
+    <string name="history_spoof_badge">Samaran: %1$s</string>
 </resources>

@@ -210,7 +210,7 @@
     <string name="keystore_detail_body">%1$s: %2$s\n%3$s: %4$s\n%5$s: %6$s\n\n%7$s:\n%8$s</string>
     <string name="keystore_no_key_yet">Chưa có khóa ký. Khóa sẽ tự tạo ở lần nhân bản đầu tiên.</string>
     <string name="title_about">Giới thiệu</string>
-    <string name="version_label">v0.4.5-build2</string>
+    <string name="version_label">v0.4.5-build3</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">Không có ứng dụng để mở liên kết này.</string>
     <string name="about_description">Công cụ mã nguồn mở tạo bản sao\nứng dụng Android độc lập ngay trên máy.</string>
@@ -219,4 +219,25 @@
     <string name="about_credits">Ghi công</string>
     <string name="about_license_body">GNU General Public License v3.0 (GPL-3.0)\n\nBản fork đa ngôn ngữ (chenyyyy005/openclone) phát hành theo GNU GPL v3.0, cung cấp \"nguyên trạng\", không kèm bảo hành.\n\nDự án gốc OpenClone:\nMIT License — Copyright © 2026 Nabil Deja\nThông báo giấy phép MIT gốc được lưu giữ trong LICENSE-MIT.</string>
     <string name="about_credits_body">Ứng dụng gốc do Nabil Deja (Nbill27/openclone) phát triển.\nPhiên bản đa ngôn ngữ được duy trì tại chenyyyy005/openclone theo GPL-3.0.\n\nCảm ơn cộng đồng mã nguồn mở Android vì các thư viện và công cụ.</string>
+    <string name="advanced_device_spoof">Giả lập kiểu thiết bị</string>
+    <string name="advanced_device_spoof_desc">Sửa thông tin Build và WebView UA ở lớp ứng dụng</string>
+    <string name="advanced_device_spoof_active">Đang giả lập %1$s (%2$s)</string>
+    <string name="advanced_device_spoof_batch_random_active">Thiết bị ngẫu nhiên khác nhau cho từng bản sao</string>
+    <string name="spoof_preset_random">Ngẫu nhiên</string>
+    <string name="spoof_preset_custom">Tùy chỉnh</string>
+    <string name="spoof_batch_random">Thiết bị ngẫu nhiên khác nhau mỗi bản sao</string>
+    <string name="spoof_batch_random_desc">Gán một cấu hình máy khác nhau cho mỗi bản sao trong lô này</string>
+    <string name="spoof_label_brand">Hãng (BRAND)</string>
+    <string name="spoof_label_manufacturer">Nhà sản xuất</string>
+    <string name="spoof_label_model">Kiểu máy (MODEL)</string>
+    <string name="spoof_label_device">Mã thiết bị (DEVICE)</string>
+    <string name="spoof_scope_note">Chỉ áp dụng cho Build lớp Java, HTTP UA mặc định và WebView UA; không vượt kiểm tra Native.</string>
+    <string name="advanced_spoof_signature">Giả lập chữ ký gốc</string>
+    <string name="advanced_spoof_signature_desc">Trả về chứng chỉ gốc cho kiểm tra PackageManager ở lớp Java</string>
+    <string name="error_spoof_fields_empty">Nhập ít nhất một trường thiết bị hoặc chọn mẫu có sẵn.</string>
+    <string name="progress_inject_spoof">Đang chèn mô-đun giả lập thiết bị…</string>
+    <string name="identity_device_profile_spoofed">Thông tin thiết bị lớp Java và WebView được giả lập thành %1$s (%2$s).</string>
+    <string name="identity_signature_spoofed">Đã bật giả lập chữ ký gốc lớp Java cho các kiểm tra cơ bản.</string>
+    <string name="identity_signature_unavailable">Đã bật giả lập chữ ký nhưng không đọc được chứng chỉ gốc.</string>
+    <string name="history_spoof_badge">Giả lập: %1$s</string>
 </resources>

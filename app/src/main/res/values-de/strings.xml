@@ -210,7 +210,7 @@
     <string name="keystore_detail_body">%1$s: %2$s\n%3$s: %4$s\n%5$s: %6$s\n\n%7$s:\n%8$s</string>
     <string name="keystore_no_key_yet">Noch kein Schlüssel vorhanden. Wird beim ersten Klon automatisch erstellt.</string>
     <string name="title_about">Über</string>
-    <string name="version_label">v0.4.5-build2</string>
+    <string name="version_label">v0.4.5-build3</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">Keine App zum Öffnen dieses Links gefunden.</string>
     <string name="about_description">Open-Source-Tool zum lokalen Erstellen\neigenständiger Android-App-Klone.</string>
@@ -219,4 +219,25 @@
     <string name="about_credits">Danksagungen</string>
     <string name="about_license_body">GNU General Public License v3.0 (GPL-3.0)\n\nDieser mehrsprachige Fork (chenyyyy005/openclone) steht unter GNU GPL v3.0 und wird ohne jegliche Gewährleistung bereitgestellt.\n\nOriginalprojekt OpenClone:\nMIT License — Copyright © 2026 Nabil Deja\nDer ursprüngliche MIT-Hinweis bleibt in LICENSE-MIT erhalten.</string>
     <string name="about_credits_body">Original-App von Nabil Deja (Nbill27/openclone).\nMehrsprachige Ausgabe gepflegt unter chenyyyy005/openclone (GPL-3.0).\n\nVielen Dank an die Android-Open-Source-Community für Bibliotheken und Werkzeuge.</string>
+    <string name="advanced_device_spoof">Gerätemodell vortäuschen</string>
+    <string name="advanced_device_spoof_desc">Build-Felder und WebView-UA auf App-Ebene ändern</string>
+    <string name="advanced_device_spoof_active">Vortäuschung: %1$s (%2$s)</string>
+    <string name="advanced_device_spoof_batch_random_active">Verschiedenes Zufallsgerät pro Klon</string>
+    <string name="spoof_preset_random">Zufällig</string>
+    <string name="spoof_preset_custom">Benutzerdef.</string>
+    <string name="spoof_batch_random">Verschiedenes Zufallsgerät pro Klon</string>
+    <string name="spoof_batch_random_desc">Weist jeder Kopie in diesem Durchlauf ein anderes Profil zu</string>
+    <string name="spoof_label_brand">Marke (BRAND)</string>
+    <string name="spoof_label_manufacturer">Hersteller</string>
+    <string name="spoof_label_model">Modell (MODEL)</string>
+    <string name="spoof_label_device">Gerät (DEVICE)</string>
+    <string name="spoof_scope_note">Gilt für Java-Build-Felder, Standard-HTTP-UA und WebView-UA; native Prüfungen werden nicht umgangen.</string>
+    <string name="advanced_spoof_signature">Originalsignatur vortäuschen</string>
+    <string name="advanced_spoof_signature_desc">Gibt bei Java-PackageManager-Prüfungen das Originalzertifikat zurück</string>
+    <string name="error_spoof_fields_empty">Mindestens ein Gerätefeld ausfüllen oder eine Vorlage wählen.</string>
+    <string name="progress_inject_spoof">Geräte-Spoof-Modul wird eingebettet…</string>
+    <string name="identity_device_profile_spoofed">Geräteinfos werden für Java und WebView als %1$s (%2$s) ausgegeben.</string>
+    <string name="identity_signature_spoofed">Java-Signatur-Spoofing für einfache PackageManager-Prüfungen ist aktiv.</string>
+    <string name="identity_signature_unavailable">Signatur-Spoofing war aktiviert, aber das Originalzertifikat war nicht lesbar.</string>
+    <string name="history_spoof_badge">Modell: %1$s</string>
 </resources>

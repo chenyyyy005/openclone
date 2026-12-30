@@ -210,7 +210,7 @@
     <string name="keystore_detail_body">%1$s: %2$s\n%3$s: %4$s\n%5$s: %6$s\n\n%7$s:\n%8$s</string>
     <string name="keystore_no_key_yet">अभी कोई कुंजी नहीं है। पहले क्लोन पर अपने आप बन जाएगी।</string>
     <string name="title_about">परिचय</string>
-    <string name="version_label">v0.4.5-build2</string>
+    <string name="version_label">v0.4.5-build3</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">इस लिंक को खोलने के लिए कोई ऐप नहीं है।</string>
     <string name="about_description">Android ऐप्स की स्वतंत्र प्रतियाँ\nडिवाइस पर बनाने का ओपन-सोर्स टूल।</string>
@@ -219,4 +219,25 @@
     <string name="about_credits">श्रेय</string>
     <string name="about_license_body">GNU General Public License v3.0 (GPL-3.0)\n\nयह बहुभाषी फ़ोर्क (chenyyyy005/openclone) GNU GPL v3.0 के तहत बिना किसी वारंटी के \"जैसा है\" प्रदान किया जाता है।\n\nमूल OpenClone प्रोजेक्ट:\nMIT License — Copyright © 2026 Nabil Deja\nमूल MIT सूचना LICENSE-MIT में सुरक्षित है।</string>
     <string name="about_credits_body">मूल ऐप निर्माता: Nabil Deja (Nbill27/openclone)।\nबहुभाषी संस्करण chenyyyy005/openclone पर GPL-3.0 के तहत अनुरक्षित है।\n\nलाइब्रेरी और टूल्स के लिए Android ओपन-सोर्स समुदाय का धन्यवाद।</string>
+    <string name="advanced_device_spoof">डिवाइस मॉडल स्पूफिंग</string>
+    <string name="advanced_device_spoof_desc">ऐप-लेयर Build जानकारी और WebView UA बदलें</string>
+    <string name="advanced_device_spoof_active">%1$s (%2$s) के रूप में स्पूफ किया गया</string>
+    <string name="advanced_device_spoof_batch_random_active">प्रत्येक क्लोन के लिए अलग रैंडम डिवाइस</string>
+    <string name="spoof_preset_random">रैंडम</string>
+    <string name="spoof_preset_custom">कस्टम</string>
+    <string name="spoof_batch_random">हर क्लोन के लिए अलग रैंडम डिवाइस</string>
+    <string name="spoof_batch_random_desc">इस बैच की प्रत्येक कॉपी को अलग फ्लैगशिप प्रोफ़ाइल दें</string>
+    <string name="spoof_label_brand">ब्रांड (BRAND)</string>
+    <string name="spoof_label_manufacturer">निर्माता</string>
+    <string name="spoof_label_model">मॉडल (MODEL)</string>
+    <string name="spoof_label_device">डिवाइस (DEVICE)</string>
+    <string name="spoof_scope_note">केवल Java-लेयर Build, डिफ़ॉल्ट HTTP UA और WebView UA पर लागू होता है; नेटिव जांच बायपास नहीं होती।</string>
+    <string name="advanced_spoof_signature">मूल सिग्नेचर स्पूफ करें</string>
+    <string name="advanced_spoof_signature_desc">Java-लेयर PackageManager जांच के लिए मूल ऐप प्रमाणपत्र लौटाएं</string>
+    <string name="error_spoof_fields_empty">कम से कम एक डिवाइस फ़ील्ड भरें या कोई प्रीसेट चुनें।</string>
+    <string name="progress_inject_spoof">डिवाइस स्पूफ मॉड्यूल जोड़ा जा रहा है…</string>
+    <string name="identity_device_profile_spoofed">Java और WebView के लिए डिवाइस जानकारी %1$s (%2$s) के रूप में स्पूफ की गई है।</string>
+    <string name="identity_signature_spoofed">बुनियादी जांच के लिए Java-लेयर मूल सिग्नेचर स्पूफिंग चालू है।</string>
+    <string name="identity_signature_unavailable">सिग्नेचर स्पूफिंग चालू थी, लेकिन मूल प्रमाणपत्र नहीं पढ़ा जा सका।</string>
+    <string name="history_spoof_badge">स्पूफ: %1$s</string>
 </resources>

@@ -210,7 +210,7 @@
     <string name="keystore_detail_body">%1$s: %2$s\n%3$s: %4$s\n%5$s: %6$s\n\n%7$s:\n%8$s</string>
     <string name="keystore_no_key_yet">Aún no hay clave. Se crea automáticamente con el primer clon.</string>
     <string name="title_about">Acerca de</string>
-    <string name="version_label">v0.4.5-build2</string>
+    <string name="version_label">v0.4.5-build3</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">No hay ninguna app para abrir este enlace.</string>
     <string name="about_description">Herramienta de código abierto para crear\ncopias locales de apps Android.</string>
@@ -219,4 +219,25 @@
     <string name="about_credits">Créditos</string>
     <string name="about_license_body">GNU General Public License v3.0 (GPL-3.0)\n\nEste fork multilingüe (chenyyyy005/openclone) se distribuye bajo GNU GPL v3.0 \"tal cual\", sin garantías de ningún tipo.\n\nProyecto original OpenClone:\nMIT License — Copyright © 2026 Nabil Deja\nEl aviso original de licencia MIT se conserva en LICENSE-MIT.</string>
     <string name="about_credits_body">App original creada por Nabil Deja (Nbill27/openclone).\nEdición multilingüe mantenida en chenyyyy005/openclone bajo GPL-3.0.\n\nGracias a la comunidad Android de código abierto por las librerías y herramientas.</string>
+    <string name="advanced_device_spoof">Suplantar modelo de dispositivo</string>
+    <string name="advanced_device_spoof_desc">Modifica los campos Build y el UA de WebView en la capa de aplicación</string>
+    <string name="advanced_device_spoof_active">Suplantando como %1$s (%2$s)</string>
+    <string name="advanced_device_spoof_batch_random_active">Un dispositivo aleatorio distinto para cada clon</string>
+    <string name="spoof_preset_random">Aleatorio</string>
+    <string name="spoof_preset_custom">Personalizado</string>
+    <string name="spoof_batch_random">Dispositivo aleatorio distinto por clon</string>
+    <string name="spoof_batch_random_desc">Asigna un perfil diferente a cada copia de este lote</string>
+    <string name="spoof_label_brand">Marca (BRAND)</string>
+    <string name="spoof_label_manufacturer">Fabricante</string>
+    <string name="spoof_label_model">Modelo (MODEL)</string>
+    <string name="spoof_label_device">Dispositivo (DEVICE)</string>
+    <string name="spoof_scope_note">Afecta solo a Build en Java, HTTP UA y WebView UA; no evade comprobaciones nativas.</string>
+    <string name="advanced_spoof_signature">Suplantar firma original</string>
+    <string name="advanced_spoof_signature_desc">Devuelve el certificado original ante comprobaciones Java de PackageManager</string>
+    <string name="error_spoof_fields_empty">Introduce al menos un campo del dispositivo o elige un perfil.</string>
+    <string name="progress_inject_spoof">Inyectando módulo de suplantación…</string>
+    <string name="identity_device_profile_spoofed">El dispositivo en capa Java y WebView se suplanta como %1$s (%2$s).</string>
+    <string name="identity_signature_spoofed">Suplantación de firma original en capa Java activada para comprobaciones básicas.</string>
+    <string name="identity_signature_unavailable">Se activó la suplantación de firma, pero no se pudo leer el certificado original.</string>
+    <string name="history_spoof_badge">Suplantado: %1$s</string>
 </resources>

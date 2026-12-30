@@ -210,7 +210,7 @@
     <string name="keystore_detail_body">%1$s: %2$s\n%3$s: %4$s\n%5$s: %6$s\n\n%7$s:\n%8$s</string>
     <string name="keystore_no_key_yet">No key yet. The key is created automatically on the first clone.</string>
     <string name="title_about">About</string>
-    <string name="version_label">v0.4.5-build2</string>
+    <string name="version_label">v0.4.5-build3</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">There\'s no app to open this link.</string>
     <string name="about_description">An open-source app for creating\ncopies of Android apps.</string>
@@ -219,4 +219,25 @@
     <string name="about_credits">Credits</string>
     <string name="about_license_body">GNU General Public License v3.0 (GPL-3.0)\n\nThis multilingual fork (chenyyyy005/openclone) is licensed under GNU GPL v3.0 and provided \"as is\", without warranty of any kind.\n\nUpstream original OpenClone:\nMIT License — Copyright © 2026 Nabil Deja\nThe original MIT copyright and license notice is preserved in LICENSE-MIT.</string>
     <string name="about_credits_body">Original app created by Nabil Deja (Nbill27/openclone).\nMultilingual edition maintained at chenyyyy005/openclone under GPL-3.0.\n\nThanks to the Android open-source community for the libraries and tools that make this project possible.</string>
+    <string name="advanced_device_spoof">Device model spoofing</string>
+    <string name="advanced_device_spoof_desc">Modify app-layer Build model and WebView UA</string>
+    <string name="advanced_device_spoof_active">Spoofing as %1$s (%2$s)</string>
+    <string name="advanced_device_spoof_batch_random_active">Assigning a different random device to each clone</string>
+    <string name="spoof_preset_random">Random</string>
+    <string name="spoof_preset_custom">Custom</string>
+    <string name="spoof_batch_random">Different random device per clone</string>
+    <string name="spoof_batch_random_desc">Assign a distinct flagship profile to each copy in this batch</string>
+    <string name="spoof_label_brand">Brand (BRAND)</string>
+    <string name="spoof_label_manufacturer">Manufacturer</string>
+    <string name="spoof_label_model">Model (MODEL)</string>
+    <string name="spoof_label_device">Device (DEVICE)</string>
+    <string name="spoof_scope_note">Applies to Java-layer Build fields, default HTTP UA, and WebView UA. Native anti-tamper checks are not bypassed.</string>
+    <string name="advanced_spoof_signature">Spoof original signature</string>
+    <string name="advanced_spoof_signature_desc">Return the original app\'s certificate to Java-layer PackageManager checks</string>
+    <string name="error_spoof_fields_empty">Enter at least one device field or choose a preset.</string>
+    <string name="progress_inject_spoof">Injecting device spoof module…</string>
+    <string name="identity_device_profile_spoofed">App-layer device info is spoofed as %1$s (%2$s) for Java APIs and WebView.</string>
+    <string name="identity_signature_spoofed">Java-layer original signature spoofing is enabled for basic PackageManager checks.</string>
+    <string name="identity_signature_unavailable">Signature spoofing was requested, but no original signing certificate could be read.</string>
+    <string name="history_spoof_badge">Spoofed: %1$s</string>
 </resources>

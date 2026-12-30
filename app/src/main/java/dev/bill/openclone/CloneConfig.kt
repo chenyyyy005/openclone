@@ -23,6 +23,17 @@ data class CloneConfig(
      * libraries so complex apps (e.g. Facebook) coexist cleanly with the original.
      */
     val compatMode: Boolean = true,
+    /**
+     * Optional Java-layer device spoof profile injected via `spoof_stub.dex`.
+     * Null keeps the real device's `android.os.Build` fields untouched.
+     */
+    val deviceSpoof: DeviceSpoofProfile? = null,
+    /**
+     * Optional safe L2 Java-layer original signing certificate spoof.
+     * When enabled, returns the original APK's signing certificates to the
+     * cloned app when it queries its own `PackageInfo`.
+     */
+    val spoofSignature: Boolean = false,
 )
 
 data class CloneResult(
@@ -36,6 +47,8 @@ data class CloneResult(
     val compatNotes: List<String> = emptyList(),
     /** Per-clone identity facts the user can verify after installing. */
     val identityNotes: List<String> = emptyList(),
+    /** Short spoof badge label (e.g. "Xiaomi 15 Ultra"), or null when unspoofed. */
+    val spoofLabel: String? = null,
 )
 
 /** One finished clone, remembered so it can be re-installed later. */
@@ -46,6 +59,7 @@ data class CloneRecord(
     val newLabel: String,
     val fileName: String,
     val createdAt: Long,
+    val spoofLabel: String? = null,
 )
 
 const val MAX_BATCH_CLONES = 20

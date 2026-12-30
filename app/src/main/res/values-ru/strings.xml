@@ -210,7 +210,7 @@
     <string name="keystore_detail_body">%1$s: %2$s\n%3$s: %4$s\n%5$s: %6$s\n\n%7$s:\n%8$s</string>
     <string name="keystore_no_key_yet">Ключ ещё не создан. Он генерируется автоматически при первом клонировании.</string>
     <string name="title_about">О приложении</string>
-    <string name="version_label">v0.4.5-build2</string>
+    <string name="version_label">v0.4.5-build3</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">Нет приложения для открытия этой ссылки.</string>
     <string name="about_description">Инструмент с открытым исходным кодом\nдля локального клонирования Android-приложений.</string>
@@ -219,4 +219,25 @@
     <string name="about_credits">Благодарности</string>
     <string name="about_license_body">GNU General Public License v3.0 (GPL-3.0)\n\nЭтот мультиязычный форк (chenyyyy005/openclone) распространяется под GNU GPL v3.0 «как есть», без каких-либо гарантий.\n\nИсходный проект OpenClone:\nMIT License — Copyright © 2026 Nabil Deja\nИсходное уведомление MIT сохранено в файле LICENSE-MIT.</string>
     <string name="about_credits_body">Автор оригинала: Nabil Deja (Nbill27/openclone).\nМультиязычная редакция поддерживается в chenyyyy005/openclone под GPL-3.0.\n\nСпасибо open-source сообществу Android за библиотеки и инструменты.</string>
+    <string name="advanced_device_spoof">Подмена модели устройства</string>
+    <string name="advanced_device_spoof_desc">Изменяет поля Build и WebView UA на уровне приложения</string>
+    <string name="advanced_device_spoof_active">Подмена: %1$s (%2$s)</string>
+    <string name="advanced_device_spoof_batch_random_active">Разные случайные модели для каждого клона</string>
+    <string name="spoof_preset_random">Случайный</string>
+    <string name="spoof_preset_custom">Свой</string>
+    <string name="spoof_batch_random">Разная модель для каждого клона</string>
+    <string name="spoof_batch_random_desc">Назначает отдельный профиль устройства каждой копии в пакете</string>
+    <string name="spoof_label_brand">Бренд (BRAND)</string>
+    <string name="spoof_label_manufacturer">Производитель</string>
+    <string name="spoof_label_model">Модель (MODEL)</string>
+    <string name="spoof_label_device">Устройство (DEVICE)</string>
+    <string name="spoof_scope_note">Действует для Java Build, HTTP UA и WebView UA; не обходит нативные проверки защиты.</string>
+    <string name="advanced_spoof_signature">Подмена исходной подписи</string>
+    <string name="advanced_spoof_signature_desc">Возвращает исходный сертификат при Java-проверках PackageManager</string>
+    <string name="error_spoof_fields_empty">Заполните хотя бы одно поле устройства или выберите пресет.</string>
+    <string name="progress_inject_spoof">Встраивание модуля подмены…</string>
+    <string name="identity_device_profile_spoofed">Данные устройства для Java и WebView подменены на %1$s (%2$s).</string>
+    <string name="identity_signature_spoofed">Включена подмена исходной подписи на уровне Java для базовых проверок.</string>
+    <string name="identity_signature_unavailable">Подмена подписи включена, но исходный сертификат не удалось прочитать.</string>
+    <string name="history_spoof_badge">Модель: %1$s</string>
 </resources>

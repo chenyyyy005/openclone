@@ -210,7 +210,7 @@
     <string name="keystore_detail_body">%1$s : %2$s\n%3$s : %4$s\n%5$s : %6$s\n\n%7$s :\n%8$s</string>
     <string name="keystore_no_key_yet">Aucune clé pour le moment. Elle est créée automatiquement lors du premier clonage.</string>
     <string name="title_about">À propos</string>
-    <string name="version_label">v0.4.5-build2</string>
+    <string name="version_label">v0.4.5-build3</string>
     <string name="version_label_format">v%1$s</string>
     <string name="about_link_unavailable">Aucune app pour ouvrir ce lien.</string>
     <string name="about_description">Outil open source pour créer localement\ndes copies indépendantes d\'apps Android.</string>
@@ -219,4 +219,25 @@
     <string name="about_credits">Crédits</string>
     <string name="about_license_body">GNU General Public License v3.0 (GPL-3.0)\n\nCe fork multilingue (chenyyyy005/openclone) est publié sous GNU GPL v3.0, fourni « en l\'état », sans aucune garantie.\n\nProjet original OpenClone :\nMIT License — Copyright © 2026 Nabil Deja\nLa mention MIT d\'origine est conservée dans LICENSE-MIT.</string>
     <string name="about_credits_body">Application originale créée par Nabil Deja (Nbill27/openclone).\nÉdition multilingue maintenue sur chenyyyy005/openclone sous GPL-3.0.\n\nMerci à la communauté open source Android pour ses bibliothèques et outils.</string>
+    <string name="advanced_device_spoof">Simuler le modèle d\'appareil</string>
+    <string name="advanced_device_spoof_desc">Modifie les champs Build et l\'UA WebView au niveau de l\'app</string>
+    <string name="advanced_device_spoof_active">Simulé en %1$s (%2$s)</string>
+    <string name="advanced_device_spoof_batch_random_active">Un appareil aléatoire différent par clone</string>
+    <string name="spoof_preset_random">Aléatoire</string>
+    <string name="spoof_preset_custom">Personnalisé</string>
+    <string name="spoof_batch_random">Appareil aléatoire différent par clone</string>
+    <string name="spoof_batch_random_desc">Attribue un profil différent à chaque copie de ce lot</string>
+    <string name="spoof_label_brand">Marque (BRAND)</string>
+    <string name="spoof_label_manufacturer">Fabricant</string>
+    <string name="spoof_label_model">Modèle (MODEL)</string>
+    <string name="spoof_label_device">Appareil (DEVICE)</string>
+    <string name="spoof_scope_note">S\'applique aux champs Java Build, HTTP UA et WebView UA ; ne contourne pas les contrôles natifs.</string>
+    <string name="advanced_spoof_signature">Simuler la signature d\'origine</string>
+    <string name="advanced_spoof_signature_desc">Renvoie le certificat d\'origine aux vérifications Java de PackageManager</string>
+    <string name="error_spoof_fields_empty">Renseignez au moins un champ d\'appareil ou choisissez un préréglage.</string>
+    <string name="progress_inject_spoof">Injection du module de simulation…</string>
+    <string name="identity_device_profile_spoofed">Les infos d\'appareil Java et WebView sont simulées en %1$s (%2$s).</string>
+    <string name="identity_signature_spoofed">Simulation de signature d\'origine Java activée pour les vérifications de base.</string>
+    <string name="identity_signature_unavailable">Simulation de signature demandée, mais le certificat d\'origine est illisible.</string>
+    <string name="history_spoof_badge">Simulé : %1$s</string>
 </resources>

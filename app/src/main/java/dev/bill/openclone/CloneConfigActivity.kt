@@ -38,9 +38,15 @@ class CloneConfigActivity : AppLanguage.Activity() {
     private var iconPath: String? = null
     private var advancedExpanded: Boolean = false
     private var stripAdId: Boolean = false
+    private var deviceSpoofEnabled: Boolean = false
+    private var selectedSpoofPresetId: String = DeviceSpoofPresets.ALL.first().presetId
+    private var batchRandomSpoof: Boolean = false
+    private var spoofSignature: Boolean = false
 
     private var updatingInputs = false
+    private var updatingSpoofInputs = false
     private val quickCountChips = LinkedHashMap<Int, TextView>()
+    private val spoofPresetChips = LinkedHashMap<String, TextView>()
 
     private val pickIcon =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
@@ -57,13 +63,34 @@ class CloneConfigActivity : AppLanguage.Activity() {
         iconPath = savedInstanceState?.getString(STATE_ICON_PATH)
         advancedExpanded = savedInstanceState?.getBoolean(STATE_ADVANCED_EXPANDED) ?: false
         stripAdId = savedInstanceState?.getBoolean(STATE_STRIP_AD_ID) ?: false
+        deviceSpoofEnabled = savedInstanceState?.getBoolean(STATE_DEVICE_SPOOF_ENABLED) ?: false
+        selectedSpoofPresetId = savedInstanceState?.getString(STATE_SPOOF_PRESET_ID)
+            ?.takeIf { it.isNotBlank() }
+            ?: DeviceSpoofPresets.ALL.first().presetId
+        batchRandomSpoof = savedInstanceState?.getBoolean(STATE_BATCH_RANDOM_SPOOF) ?: false
+        spoofSignature = savedInstanceState?.getBoolean(STATE_SPOOF_SIGNATURE) ?: false
 
         setupQuickCountChips()
+        setupSpoofPresetChips()
 
         updatingInputs = true
         binding.countInput.setText(cloneCount.toString())
         binding.stripAdIdSwitch.isChecked = stripAdId
+        binding.deviceSpoofSwitch.isChecked = deviceSpoofEnabled
+        binding.spoofBatchRandomSwitch.isChecked = batchRandomSpoof
+        binding.spoofSignatureSwitch.isChecked = spoofSignature
         updatingInputs = false
+
+        if (savedInstanceState != null) {
+            fillSpoofFields(
+                brand = savedInstanceState.getString(STATE_SPOOF_BRAND).orEmpty(),
+                manufacturer = savedInstanceState.getString(STATE_SPOOF_MANUFACTURER).orEmpty(),
+                model = savedInstanceState.getString(STATE_SPOOF_MODEL).orEmpty(),
+                device = savedInstanceState.getString(STATE_SPOOF_DEVICE).orEmpty(),
+            )
+        } else {
+            applySpoofPreset(DeviceSpoofPresets.ALL.first())
+        }
 
         binding.backButton.setOnClickListener { finish() }
         binding.decreaseCountButton.setOnClickListener { setCloneCount(cloneCount - 1, syncText = true) }
@@ -91,10 +118,38 @@ class CloneConfigActivity : AppLanguage.Activity() {
         binding.changeIconButton.setOnClickListener { pickIcon.launch(ICON_MIME) }
         binding.advancedHeader.setOnClickListener { setAdvancedExpanded(!advancedExpanded) }
         binding.stripAdIdSwitch.setOnCheckedChangeListener { _, checked -> stripAdId = checked }
+        binding.deviceSpoofSwitch.setOnCheckedChangeListener { _, checked ->
+            if (updatingInputs) return@setOnCheckedChangeListener
+            deviceSpoofEnabled = checked
+            renderSpoofState()
+        }
+        binding.spoofBatchRandomSwitch.setOnCheckedChangeListener { _, checked ->
+            if (updatingInputs) return@setOnCheckedChangeListener
+            batchRandomSpoof = checked
+            renderSpoofState()
+        }
+        binding.spoofSignatureSwitch.setOnCheckedChangeListener { _, checked ->
+            if (updatingInputs) return@setOnCheckedChangeListener
+            spoofSignature = checked
+        }
+        listOf(
+            binding.spoofBrandInput,
+            binding.spoofManufacturerInput,
+            binding.spoofModelInput,
+            binding.spoofDeviceInput,
+        ).forEach { field ->
+            field.doAfterTextChanged {
+                if (updatingSpoofInputs) return@doAfterTextChanged
+                selectedSpoofPresetId = DeviceSpoofProfile.PRESET_CUSTOM
+                renderSpoofPresetChipStyles()
+                renderSpoofSummary()
+            }
+        }
         binding.createButton.setOnClickListener { startClone() }
 
         renderAdvancedState()
         renderQuickCountChipStyles()
+        renderSpoofState()
         iconPath?.let { customGalleryBitmap = decodeSampled(it, ICON_PX) }
 
         loadSource(savedInstanceState == null)
@@ -106,6 +161,130 @@ class CloneConfigActivity : AppLanguage.Activity() {
         outState.putString(STATE_ICON_PATH, iconPath)
         outState.putBoolean(STATE_ADVANCED_EXPANDED, advancedExpanded)
         outState.putBoolean(STATE_STRIP_AD_ID, stripAdId)
+        outState.putBoolean(STATE_DEVICE_SPOOF_ENABLED, deviceSpoofEnabled)
+        outState.putString(STATE_SPOOF_PRESET_ID, selectedSpoofPresetId)
+        outState.putBoolean(STATE_BATCH_RANDOM_SPOOF, batchRandomSpoof)
+        outState.putBoolean(STATE_SPOOF_SIGNATURE, spoofSignature)
+        outState.putString(STATE_SPOOF_BRAND, binding.spoofBrandInput.text?.toString().orEmpty())
+        outState.putString(STATE_SPOOF_MANUFACTURER, binding.spoofManufacturerInput.text?.toString().orEmpty())
+        outState.putString(STATE_SPOOF_MODEL, binding.spoofModelInput.text?.toString().orEmpty())
+        outState.putString(STATE_SPOOF_DEVICE, binding.spoofDeviceInput.text?.toString().orEmpty())
+    }
+
+    private fun setupSpoofPresetChips() {
+        binding.spoofPresetContainer.removeAllViews()
+        spoofPresetChips.clear()
+
+        val randomChip = createPillChip(getString(R.string.spoof_preset_random))
+        randomChip.setOnClickListener {
+            val current = DeviceSpoofPresets.byId(selectedSpoofPresetId)
+            val candidates = DeviceSpoofPresets.ALL.filter { it.presetId != current?.presetId }
+            val picked = (if (candidates.isNotEmpty()) candidates else DeviceSpoofPresets.ALL).random()
+            applySpoofPreset(picked)
+        }
+        binding.spoofPresetContainer.addView(randomChip)
+        spoofPresetChips[DeviceSpoofProfile.PRESET_RANDOM] = randomChip
+
+        for (preset in DeviceSpoofPresets.ALL) {
+            val chip = createPillChip(preset.displayName)
+            chip.setOnClickListener { applySpoofPreset(preset) }
+            binding.spoofPresetContainer.addView(chip)
+            spoofPresetChips[preset.presetId] = chip
+        }
+
+        val customChip = createPillChip(getString(R.string.spoof_preset_custom))
+        customChip.setOnClickListener {
+            selectedSpoofPresetId = DeviceSpoofProfile.PRESET_CUSTOM
+            renderSpoofPresetChipStyles()
+            renderSpoofSummary()
+            binding.spoofBrandInput.requestFocus()
+        }
+        binding.spoofPresetContainer.addView(customChip)
+        spoofPresetChips[DeviceSpoofProfile.PRESET_CUSTOM] = customChip
+    }
+
+    private fun applySpoofPreset(preset: DeviceSpoofProfile) {
+        selectedSpoofPresetId = preset.presetId
+        fillSpoofFields(
+            brand = preset.brand,
+            manufacturer = preset.manufacturer,
+            model = preset.model,
+            device = preset.device,
+        )
+        renderSpoofPresetChipStyles()
+        renderSpoofSummary()
+    }
+
+    private fun fillSpoofFields(
+        brand: String,
+        manufacturer: String,
+        model: String,
+        device: String,
+    ) {
+        updatingSpoofInputs = true
+        binding.spoofBrandInput.setText(brand)
+        binding.spoofManufacturerInput.setText(manufacturer)
+        binding.spoofModelInput.setText(model)
+        binding.spoofDeviceInput.setText(device)
+        updatingSpoofInputs = false
+    }
+
+    private fun renderSpoofPresetChipStyles() {
+        spoofPresetChips.forEach { (id, chip) ->
+            styleChip(chip, active = id == selectedSpoofPresetId)
+        }
+    }
+
+    private fun renderSpoofState() {
+        binding.deviceSpoofPanel.visibility = if (deviceSpoofEnabled) View.VISIBLE else View.GONE
+        val showBatchRandom = deviceSpoofEnabled && cloneCount > 1
+        binding.spoofBatchRandomRow.visibility = if (showBatchRandom) View.VISIBLE else View.GONE
+        binding.spoofFieldsContainer.visibility =
+            if (deviceSpoofEnabled && !(showBatchRandom && batchRandomSpoof)) View.VISIBLE else View.GONE
+        renderSpoofPresetChipStyles()
+        renderSpoofSummary()
+    }
+
+    private fun renderSpoofSummary() {
+        binding.deviceSpoofDesc.text = when {
+            !deviceSpoofEnabled -> getString(R.string.advanced_device_spoof_desc)
+            cloneCount > 1 && batchRandomSpoof -> getString(R.string.advanced_device_spoof_batch_random_active)
+            else -> {
+                val profile = buildActiveSpoofProfile()
+                if (profile != null) {
+                    getString(
+                        R.string.advanced_device_spoof_active,
+                        profile.summaryLabel(),
+                        profile.model.ifBlank { profile.device },
+                    )
+                } else {
+                    getString(R.string.advanced_device_spoof_desc)
+                }
+            }
+        }
+    }
+
+    private fun buildActiveSpoofProfile(): DeviceSpoofProfile? {
+        if (!deviceSpoofEnabled) return null
+        val preset = DeviceSpoofPresets.byId(selectedSpoofPresetId)
+        val brand = binding.spoofBrandInput.text?.toString()?.trim().orEmpty()
+        val manufacturer = binding.spoofManufacturerInput.text?.toString()?.trim().orEmpty()
+        val model = binding.spoofModelInput.text?.toString()?.trim().orEmpty()
+        val device = binding.spoofDeviceInput.text?.toString()?.trim().orEmpty()
+        if (preset != null &&
+            brand == preset.brand &&
+            manufacturer == preset.manufacturer &&
+            model == preset.model &&
+            device == preset.device
+        ) {
+            return preset
+        }
+        return DeviceSpoofProfile.custom(
+            brand = brand,
+            manufacturer = manufacturer,
+            model = model,
+            device = device,
+        ).takeIf { it.isEffective() }
     }
 
     private fun setupQuickCountChips() {
@@ -184,6 +363,7 @@ class CloneConfigActivity : AppLanguage.Activity() {
         }
         updatingInputs = false
         renderQuickCountChipStyles()
+        renderSpoofState()
         refreshBatchStateAndPreviews(rebuildIcons = true)
     }
 
@@ -338,6 +518,12 @@ class CloneConfigActivity : AppLanguage.Activity() {
         if (specs.isEmpty()) return
 
         val first = specs.first()
+        val useBatchRandomSpoof = deviceSpoofEnabled && specs.size > 1 && batchRandomSpoof
+        val singleSpoofJson = if (deviceSpoofEnabled && !useBatchRandomSpoof) {
+            buildActiveSpoofProfile()?.toJson()
+        } else {
+            null
+        }
         startActivity(
             Intent(this, CloneProgressActivity::class.java)
                 .putExtra(CloneProgressActivity.EXTRA_ORIGINAL_PACKAGE, app.packageName)
@@ -353,7 +539,10 @@ class CloneConfigActivity : AppLanguage.Activity() {
                     ArrayList(specs.map { it.newLabel }),
                 )
                 .putExtra(CloneProgressActivity.EXTRA_ICON_PATH, iconPath)
-                .putExtra(CloneProgressActivity.EXTRA_STRIP_AD_ID, stripAdId),
+                .putExtra(CloneProgressActivity.EXTRA_STRIP_AD_ID, stripAdId)
+                .putExtra(CloneProgressActivity.EXTRA_DEVICE_SPOOF_JSON, singleSpoofJson)
+                .putExtra(CloneProgressActivity.EXTRA_DEVICE_SPOOF_BATCH_RANDOM, useBatchRandomSpoof)
+                .putExtra(CloneProgressActivity.EXTRA_SPOOF_SIGNATURE, spoofSignature),
         )
     }
 
@@ -373,6 +562,11 @@ class CloneConfigActivity : AppLanguage.Activity() {
             // A package that only exists in the clone history would silently
             // overwrite the old APK and duplicate its history row.
             if (pkg in installedPackages) return getString(R.string.error_package_in_history)
+        }
+        val useBatchRandomSpoof = deviceSpoofEnabled && cloneCount > 1 && batchRandomSpoof
+        if (deviceSpoofEnabled && !useBatchRandomSpoof && buildActiveSpoofProfile() == null) {
+            setAdvancedExpanded(true)
+            return getString(R.string.error_spoof_fields_empty)
         }
         return null
     }
@@ -454,6 +648,14 @@ class CloneConfigActivity : AppLanguage.Activity() {
         private const val STATE_ICON_PATH = "state_icon_path"
         private const val STATE_ADVANCED_EXPANDED = "state_advanced_expanded"
         private const val STATE_STRIP_AD_ID = "state_strip_ad_id"
+        private const val STATE_DEVICE_SPOOF_ENABLED = "state_device_spoof_enabled"
+        private const val STATE_SPOOF_PRESET_ID = "state_spoof_preset_id"
+        private const val STATE_BATCH_RANDOM_SPOOF = "state_batch_random_spoof"
+        private const val STATE_SPOOF_SIGNATURE = "state_spoof_signature"
+        private const val STATE_SPOOF_BRAND = "state_spoof_brand"
+        private const val STATE_SPOOF_MANUFACTURER = "state_spoof_manufacturer"
+        private const val STATE_SPOOF_MODEL = "state_spoof_model"
+        private const val STATE_SPOOF_DEVICE = "state_spoof_device"
         private const val ICON_MIME = "image/*"
 
         /** Target size for decoding a gallery image used as the clone icon. */

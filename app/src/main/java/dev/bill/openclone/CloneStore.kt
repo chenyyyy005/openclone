@@ -47,6 +47,7 @@ class CloneStore(private val context: Context) {
                     newLabel = obj.optString("newLabel"),
                     fileName = obj.optString("fileName"),
                     createdAt = obj.optLong("createdAt"),
+                    spoofLabel = obj.optString("spoofLabel").takeIf { it.isNotBlank() },
                 )
             }.sortedByDescending { it.createdAt }
         } catch (_: Exception) {
@@ -78,6 +79,9 @@ class CloneStore(private val context: Context) {
         put("newLabel", newLabel)
         put("fileName", fileName)
         put("createdAt", createdAt)
+        if (!spoofLabel.isNullOrBlank()) {
+            put("spoofLabel", spoofLabel)
+        }
     }
 
     private companion object {

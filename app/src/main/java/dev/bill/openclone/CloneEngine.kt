@@ -151,6 +151,21 @@ class CloneEngine(private val context: Context) {
                 }
             }
 
+            val spoofOutcome = if (config.deviceSpoof != null || config.spoofSignature) {
+                onProgress(context.getString(R.string.progress_inject_spoof))
+                ensureActive()
+                SpoofInjector.inject(
+                    context = context,
+                    module = loaded,
+                    oldPackage = oldPackage,
+                    newPackage = config.newPackage,
+                    sourceApkFile = File(app.sourceDir).takeIf { it.isFile },
+                    config = config,
+                )
+            } else {
+                SpoofInjector.InjectionOutcome(injected = false)
+            }
+
             val manifestMinSdk = runCatching { loaded.androidManifest?.minSdkVersion }.getOrNull()
 
             onProgress(context.getString(R.string.progress_write_apk))
@@ -173,7 +188,8 @@ class CloneEngine(private val context: Context) {
                 outputFileSize = finalFile.length(),
                 hadSplits = app.splitCount > 0,
                 compatNotes = compatNotes,
-                identityNotes = buildIdentityNotes(config),
+                identityNotes = buildIdentityNotes(config, spoofOutcome),
+                spoofLabel = spoofOutcome.deviceProfile?.summaryLabel()?.takeIf { it.isNotBlank() },
             )
         } finally {
             runCatching { loadedBundle?.module?.destroy() }
@@ -262,15 +278,36 @@ class CloneEngine(private val context: Context) {
         return false
     }
 
-    private fun buildIdentityNotes(config: CloneConfig): List<String> = listOf(
-        context.getString(R.string.identity_android_id),
-        context.getString(
-            if (config.stripAdId) R.string.identity_ad_id_stripped
-            else R.string.identity_ad_id_kept,
-        ),
-        context.getString(R.string.identity_device_profile),
-        context.getString(R.string.identity_network),
-    )
+    private fun buildIdentityNotes(
+        config: CloneConfig,
+        spoofOutcome: SpoofInjector.InjectionOutcome = SpoofInjector.InjectionOutcome(injected = false),
+    ): List<String> = buildList {
+        add(context.getString(R.string.identity_android_id))
+        add(
+            context.getString(
+                if (config.stripAdId) R.string.identity_ad_id_stripped
+                else R.string.identity_ad_id_kept,
+            ),
+        )
+        val profile = spoofOutcome.deviceProfile
+        if (profile != null) {
+            add(
+                context.getString(
+                    R.string.identity_device_profile_spoofed,
+                    profile.summaryLabel(),
+                    profile.model.ifBlank { profile.device },
+                ),
+            )
+        } else {
+            add(context.getString(R.string.identity_device_profile))
+        }
+        if (spoofOutcome.signatureSpoofed) {
+            add(context.getString(R.string.identity_signature_spoofed))
+        } else if (spoofOutcome.signatureMissing) {
+            add(context.getString(R.string.identity_signature_unavailable))
+        }
+        add(context.getString(R.string.identity_network))
+    }
 
     private fun publishSignedApk(tempFile: File, finalFile: File) {
         if (!tempFile.exists() || tempFile.length() == 0L) {
@@ -353,9 +390,11 @@ class CloneEngine(private val context: Context) {
         internal const val ID_PERMISSION_GROUP = 0x0101000a
         internal const val ID_SHARED_USER_ID = 0x0101000b
         internal const val ID_ENABLED = 0x0101000e
+        internal const val ID_EXPORTED = 0x01010010
         internal const val ID_PROCESS = 0x01010011
         internal const val ID_TASK_AFFINITY = 0x01010012
         internal const val ID_AUTHORITIES = 0x01010018
+        internal const val ID_INIT_ORDER = 0x0101001a
         internal const val ID_VALUE = 0x01010024
         internal const val ID_RESOURCE = 0x01010025
         internal const val ID_TARGET_ACTIVITY = 0x01010202
